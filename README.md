@@ -11,8 +11,8 @@ For each story it shows:
 - related Snopes fact-checks, with a link to Snopes,
 - a link to every original article.
 
-**Live site:** https://paulmcphillips.github.io/buller/
-**How it works:** https://paulmcphillips.github.io/buller/#/method
+**Live site:** https://bullernews.com/
+**How it works:** https://bullernews.com/#/method
 
 ## About this repository
 
