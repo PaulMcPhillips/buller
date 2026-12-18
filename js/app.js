@@ -296,6 +296,7 @@
         <h1>${esc(st.title)}</h1>
         <div class="meta">${cs.length} sources compared${regions.length ? " from " + regions.length + " region" + (regions.length > 1 ? "s" : "") : ""} · ${timesHtml(st)}</div>
         ${latestUpdateHtml(st)}
+        ${conjectureBoxHtml(st)}
       </div>
       <div class="stats">
         <div class="card">${gauge(consensus, consensus + "%", agreeColour(consensus), "Consensus", `${strong} of ${st.claims.length} claims are backed by most sources`)}</div>
@@ -390,6 +391,84 @@
     renderUnfilteredList();
   }
 
+  // ---------- Claude's conjectures page ----------
+  // data/conjectures.json: Anthropic's catalogue (number, title, link, Anthropic's own label), copied once a day,
+  // plus Buller's label. "proven" only when a live Buller story, from at least 2 sources, reports a confirmation.
+
+  let CJ = null, cjFilter = "all", cjQuery = "";
+  const CJ_STATUS = { conjecture: "Conjecture", finding: "Finding" };
+
+  // Catalogue titles use *italics* for species names. Escape first, then turn *x* into <em>x</em>.
+  function cjTitle(s) { return esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>"); }
+  function cjPlain(s) { return String(s || "").replace(/\*/g, ""); }
+  function verdictPill(v) {
+    return v === "proven" ? `<span class="pill cj-proven">Proven</span>` : `<span class="pill cj-open">Not proven</span>`;
+  }
+  function anthropicLabel(c) {
+    const s = CJ_STATUS[c.catalogueStatus] || c.catalogueStatus || "";
+    return s ? `Anthropic's label: ${esc(s)}${c.beingTested ? ", being tested" : ""}` : "";
+  }
+
+  function renderConjectureList() {
+    const q = cjQuery.trim().toLowerCase();
+    const items = CJ.conjectures.filter(c => (cjFilter === "all" || c.verdict === cjFilter) &&
+      (!q || (cjPlain(c.title) + " " + c.number).toLowerCase().includes(q)));
+    const box = document.getElementById("cj-list");
+    if (!items.length) { box.innerHTML = `<div class="card empty">No conjectures match.</div>`; return; }
+    box.innerHTML = `<div class="card cj-day">${items.map(c => `<div class="cj-item">
+      <span class="cj-num">${esc(c.number)}</span>
+      <div class="cj-main">
+        <a class="cj-title" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${cjTitle(c.title)}</a>
+        <div class="cj-meta">${verdictPill(c.verdict)}${anthropicLabel(c)}${c.published ? " · published " + esc(c.published) : ""}</div>
+        ${c.verdict === "proven" ? `<div class="cj-proof">
+          ${c.proof ? `Proof: <a href="${esc(c.proof.url)}" target="_blank" rel="noopener noreferrer">${esc(c.proof.label)}</a> · ` : ""}
+          <a href="#/story/${encodeURIComponent(c.provenStory)}">Read the Buller story →</a></div>`
+        : (c.stories || []).length ? `<div class="cj-proof">In the news: ${c.stories.map(s =>
+          `<a href="#/story/${encodeURIComponent(s.id)}">${esc(s.title)}</a>`).join(" · ")}</div>` : ""}
+      </div></div>`).join("")}</div>`;
+  }
+
+  async function renderConjectures() {
+    document.title = "Claude's conjectures — Buller";
+    if (!CJ) CJ = await getJSON("data/conjectures.json");
+    const all = CJ.conjectures;
+    const n = k => k === "all" ? all.length : all.filter(c => c.verdict === k).length;
+    const tabs = [["all", "All"], ["proven", "Proven"], ["not-proven", "Not proven"]].map(([k, v]) =>
+      `<button class="tab" data-v="${k}" aria-pressed="${cjFilter === k}">${v} <span class="muted">${n(k)}</span></button>`).join("");
+    app.innerHTML = `
+      <div class="prose cj-intro">
+        <h1>Claude's conjectures</h1>
+        <p>In December 2026, Anthropic published a catalogue of possible discoveries in biology. Thousands of Claude AI agents studied public data, such as genome sequences, and found patterns that could change what we know about living things. Anthropic's scientists checked each idea and wrote it up with its evidence, why it could be important, and how to test it.</p>
+        <p>Anthropic calls these ideas <strong>conjectures</strong>: claims with strong evidence that experiments have not yet confirmed. Anthropic says that some will prove false and that some may already be known. It offers grants to scientists who test them.</p>
+        <p>This page lists every conjecture in the catalogue, with a link to Anthropic's page for it. Each one has one of two labels:</p>
+        <ul>
+          <li>${verdictPill("not-proven")} The normal state. No confirmation has been reported in the news that Buller reads.</li>
+          <li>${verdictPill("proven")} At least two news sources report that experiments or a published study confirmed it. We then write a story about it and link to the proof.</li>
+        </ul>
+        <p>"Anthropic's label" is the catalogue's own status, shown as Anthropic gives it. It is not Buller's verdict.</p>
+        <p class="note">Disclosure: Buller's stories are written by Claude, which Anthropic makes. We copy the list from <a href="${esc(CJ.catalogue)}" target="_blank" rel="noopener noreferrer">Anthropic's catalogue</a> once a day${CJ.refreshed ? " (last copied " + esc(when(CJ.refreshed)) + ")" : ""}. Read the catalogue for the evidence.</p>
+      </div>
+      <div class="uf-tools">
+        <div class="tabs" role="toolbar" aria-label="Filter by label">${tabs}</div>
+        <input class="uf-search" type="search" placeholder="Search conjectures" aria-label="Search conjectures" value="${esc(cjQuery)}">
+      </div>
+      <div id="cj-list"></div>`;
+    app.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { cjFilter = b.dataset.v; renderConjectures(); }));
+    const input = app.querySelector(".uf-search");
+    input.addEventListener("input", () => { cjQuery = input.value; renderConjectureList(); });
+    renderConjectureList();
+  }
+
+  // A story about one conjecture shows which one, Buller's label and the proof.
+  function conjectureBoxHtml(st) {
+    const c = st.conjecture;
+    if (!c || !c.title) return "";
+    return `<div class="card cj-box">${verdictPill(c.verdict)}
+      This story is about <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Claude's conjecture ${esc(c.number)}</a>: ${cjTitle(c.title)}
+      ${c.verdict === "proven" && c.proof ? `<div>Proof: <a href="${esc(c.proof.url)}" target="_blank" rel="noopener noreferrer">${esc(c.proof.label)}</a></div>` : ""}
+      <div class="note">Disclosure: Buller's stories are written by Claude, which Anthropic makes. <a href="#/conjectures">All of Claude's conjectures</a></div></div>`;
+  }
+
   // ---------- method page ----------
 
   async function renderMethod() {
@@ -426,6 +505,8 @@
       <p>The <a href="#/unfiltered">Unfiltered</a> page lists every other recent headline from the same feeds, with a link to the article. We have not analysed these. They are there so you can see what else journalists are reporting. When we analyse an event, its source articles move off Unfiltered and into a story.</p>
       <h2>Fact-checks</h2>
       <p>When <a href="https://www.snopes.com/" target="_blank" rel="noopener noreferrer">Snopes</a> has checked a claim related to a story, we show their rating and link to their page. We match fact-checks to stories by shared words and dates, so a match can be loose. The rating is Snopes's verdict on one claim, not ours, and not a verdict on the story. We take only the rating, the title, the checked claim and the link; Snopes's text is never used to write our stories.</p>
+      <h2>Claude's conjectures</h2>
+      <p>The <a href="#/conjectures">Claude's conjectures</a> page lists the possible biology discoveries in Anthropic's Claude Conjectures catalogue, with a link to each one. We copy the list once a day. Each conjecture is "Not proven" until at least two news sources report that experiments or a published study confirmed it. Then we write a story about it, mark it "Proven" and link to the proof. Buller's stories are written by Claude, which Anthropic makes.</p>
       <h2>The language score</h2>
       <p>We count words that tell the reader how to feel or what to think, rather than what happened. Each type has a weight. The weighted count per 100 words becomes a score from 0 to 100, on a curve, so a single word cannot max it out. The headline is scored apart, because a calm article under a heated headline is common.</p>
       <p><strong>Neutral</strong> 0–19 · <strong>Mild</strong> 20–39 · <strong>Marked</strong> 40–59 · <strong>Strong</strong> 60+</p>
@@ -438,10 +519,11 @@
 
   async function route() {
     const parts = location.hash.replace(/^#\/?/, "").split("/");
-    const navKey = parts[0] === "method" ? "method" : parts[0] === "unfiltered" ? "unfiltered" : "home";
+    const navKey = ["method", "unfiltered", "conjectures"].includes(parts[0]) ? parts[0] : "home";
     document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
     try {
       if (parts[0] === "method") { await renderMethod(); }
+      else if (parts[0] === "conjectures") { await renderConjectures(); }
       else if (parts[0] === "unfiltered") { await renderUnfiltered(); }
       else if (parts[0] === "story" && parts[1]) {
         app.innerHTML = `<div class="empty">Loading…</div>`;

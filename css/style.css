@@ -280,3 +280,19 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .upd-old { margin-top: 8px; font-size: .92rem; }
 .upd-old summary { cursor: pointer; color: var(--accent); }
 .upd-old p { margin: 8px 0; color: var(--ink-2); }
+
+/* Claude's conjectures page. "Proven" is a solid accent pill, "Not proven" a plain outline: no red/green. */
+.cj-intro h1 { font: 700 2rem var(--serif); margin: 24px 0 10px; }
+.cj-intro ul { padding-left: 0; list-style: none; }
+.cj-intro li { margin: 6px 0; }
+.pill.cj-proven { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 600; }
+.pill.cj-open { border-color: var(--ink-2); color: var(--ink-2); }
+.cj-day { padding: 4px 18px; margin-top: 14px; }
+.cj-item { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line-2); }
+.cj-item:first-child { border-top: 0; }
+.cj-num { font: 600 .85rem var(--sans); color: var(--muted); padding-top: 3px; }
+.cj-title { color: var(--ink); text-decoration: none; font: 600 1rem/1.4 var(--serif); }
+.cj-title:hover { color: var(--accent); text-decoration: underline; }
+.cj-meta { font-size: .8rem; color: var(--muted); margin-top: 5px; }
+.cj-proof { font-size: .86rem; margin-top: 5px; }
+.cj-box { margin-top: 14px; padding: 14px 16px; border-left: 5px solid var(--accent); line-height: 1.55; }
