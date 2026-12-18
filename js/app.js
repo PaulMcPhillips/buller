@@ -1,0 +1,334 @@
+// Buller front end (repo: crosscheck). Plain JavaScript, no build step, so any static host can serve it.
+// Data comes from the aggregator: data/index.json (list), data/stories/<id>.json (one story),
+// data/lexicon.json (the word lists for the language check).
+
+(function () {
+  "use strict";
+
+  const app = document.getElementById("app");
+  const COUNTED = ["checked", "excerpt"];  // duplicates and blocked sources are listed, not counted
+  const CATS = { science: "Science", politics: "Politics", technology: "Technology" };
+  const STATUS = {
+    checked: "Article read", excerpt: "Feed summary only",
+    blocked: "Not read: site does not allow automated reading", duplicate: "Copy of another source"
+  };
+  const TYPE_LABEL = {
+    emotive: "emotive", loaded: "loaded", attribution: "attribution verb", intensifier: "intensifier",
+    absolute: "absolute", contextual: "context word", speculation: "speculation"
+  };
+  let INDEX = null, LEX = null;
+  let filter = "all";
+
+  // ---------- helpers ----------
+
+  // Escape every piece of data before it goes into HTML, so data can never inject markup.
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  async function getJSON(url) {
+    const r = await fetch(url, { cache: "no-cache" });
+    if (!r.ok) throw new Error(url + " " + r.status);
+    return r.json();
+  }
+
+  function ago(iso) {
+    const t = Date.parse(iso);
+    if (!t) return iso || "";
+    const m = Math.round((Date.now() - t) / 60000);
+    if (m < 60) return m <= 1 ? "just now" : m + " min ago";
+    const h = Math.round(m / 60);
+    if (h < 24) return h + " h ago";
+    const d = Math.round(h / 24);
+    return d < 8 ? d + " d ago" : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  }
+
+  // A stable colour per outlet, from its name, so the same outlet always looks the same.
+  function outletColour(name) {
+    let h = 0;
+    for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) % 360;
+    return `hsl(${h} 32% 42%)`;
+  }
+  function initials(name) {
+    const w = String(name).replace(/[()]/g, "").split(/\s+/).filter(x => x && !/^(the|of|news)$/i.test(x));
+    return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase();
+  }
+  function badges(outlets, max) {
+    const shown = outlets.slice(0, max);
+    const more = outlets.length - shown.length;
+    return `<span class="badges">${shown.map(o =>
+      `<span class="badge-o" style="background:${outletColour(o)}" title="${esc(o)}">${esc(initials(o))}</span>`).join("")}${
+      more > 0 ? `<span class="badge-o badge-more" title="${more} more">+${more}</span>` : ""}</span>`;
+  }
+
+  function agreeColour(p) { return p >= 75 ? "var(--agree-1)" : p >= 40 ? "var(--agree-2)" : "var(--agree-3)"; }
+  function toneColour(i) { return i < 20 ? "var(--tone-0)" : i < 40 ? "var(--tone-1)" : i < 60 ? "var(--tone-2)" : "var(--tone-3)"; }
+  function toneLabel(i) { return i < 20 ? "Neutral" : i < 40 ? "Mild" : i < 60 ? "Marked" : "Strong"; }
+
+  // A ring gauge: value 0-100, centre text, colour.
+  function gauge(value, text, colour, title, sub) {
+    const r = 22, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, value || 0));
+    return `<div class="gauge"><svg viewBox="0 0 54 54" role="img" aria-label="${esc(title)}: ${esc(text)}">
+      <circle class="g-bg" cx="27" cy="27" r="${r}"/>
+      <circle class="g-fg" cx="27" cy="27" r="${r}" stroke="${colour}" stroke-dasharray="${(c * v / 100).toFixed(1)} ${c.toFixed(1)}"/>
+      <text class="g-num" x="27" y="27">${esc(text)}</text></svg>
+      <div class="g-label"><b>${esc(title)}</b>${esc(sub || "")}</div></div>`;
+  }
+
+  // ---------- story list ----------
+
+  function card(s, hero) {
+    const cat = CATS[s.category] ? s.category : "";
+    const tone = s.tone ? s.tone.mean : null;
+    const inner = `
+      <span class="chip-cat ${cat}">${esc(CATS[cat] || "Story")}</span>
+      ${s.draft ? '<span class="pill warn">Draft</span>' : ""}
+      ${(s.factChecks || []).length ? `<span class="pill fc-pill" title="A related claim was rated by Snopes">Snopes: ${esc(s.factChecks[0].rating)}</span>` : ""}
+      <h3>${esc(s.title)}</h3>
+      <p class="lede">${esc(s.lede || "")}</p>
+      <div class="card-foot">
+        ${badges(s.outlets || [], 5)}
+        <span>${s.sourcesCounted} sources${s.regions && s.regions.length > 1 ? " · " + s.regions.length + " regions" : ""} · ${esc(ago(s.updatedAt))}</span>
+      </div>`;
+    if (!hero) return `<a class="card story-card ${cat}" href="#/story/${encodeURIComponent(s.id)}">${inner}</a>`;
+    return `<div class="card hero">
+      <a class="story-card ${cat}" href="#/story/${encodeURIComponent(s.id)}">${inner}</a>
+      <div class="hero-side">
+        ${gauge(s.consensus, (s.consensus || 0) + "%", agreeColour(s.consensus), "Consensus", "of claims are backed by most sources")}
+        ${tone != null ? gauge(tone, String(tone), toneColour(tone), "Language: " + toneLabel(tone), "average emotive score, range " + s.tone.min + "–" + s.tone.max) : ""}
+        ${s.disputed ? `<div class="g-label"><b>${s.disputed} disputed point${s.disputed > 1 ? "s" : ""}</b>sources give different versions</div>` : ""}
+      </div></div>`;
+  }
+
+  function renderList() {
+    document.title = "Buller — one story, every source";
+    const all = INDEX.stories;
+    const list = filter === "all" ? all : all.filter(s => s.category === filter);
+    const tabs = [["all", "All stories"], ...Object.entries(CATS)].map(([k, v]) =>
+      `<button class="tab" data-cat="${k}" aria-pressed="${filter === k}">${k !== "all" ? `<span class="dot ${k}"></span>` : ""}${v}
+        <span class="muted">${k === "all" ? all.length : all.filter(s => s.category === k).length}</span></button>`).join("");
+
+    let body;
+    if (!list.length) {
+      body = `<div class="card empty">No stories in this section yet. The aggregator runs every 3 hours.</div>`;
+    } else {
+      const [first, ...rest] = list;
+      body = card(first, true) + (rest.length ? `<div class="section-h">More stories</div><div class="grid">${rest.map(s => card(s)).join("")}</div>` : "");
+    }
+    app.innerHTML = `<div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div><div class="section-h">Latest</div>${body}`;
+    app.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { filter = b.dataset.cat; renderList(); }));
+  }
+
+  // ---------- one story ----------
+
+  function counted(st) { return st.sources.filter(s => COUNTED.includes(s.status)); }
+  function src(st, id) { return st.sources.find(s => s.id === id) || {}; }
+
+  function tally(st, ids) {
+    const total = counted(st).length;
+    const ok = (ids || []).filter(id => COUNTED.includes(src(st, id).status));
+    return { n: ok.length, total, pct: total ? Math.round(ok.length / total * 100) : 0, ids: ok };
+  }
+
+  function links(st, ids) {
+    return ids.map(id => { const s = src(st, id);
+      return `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.outlet)}</a>`; }).join("");
+  }
+
+  function claimRow(st, text, ids, note) {
+    const t = tally(st, ids);
+    return `<div class="claim">
+      <div class="claim-head"><span class="claim-text">${esc(text)}</span>
+        <span class="claim-count"><b>${t.n}</b> of ${t.total} · ${t.pct}%</span></div>
+      <div class="bar" role="img" aria-label="${t.pct}% of sources"><span style="width:${t.pct}%;background:${agreeColour(t.pct)}"></span></div>
+      <div class="src-links">${links(st, t.ids)}</div>
+      ${note ? `<div class="note">${esc(note)}</div>` : ""}</div>`;
+  }
+
+  function claimsHtml(st) {
+    return st.claims.map(c => {
+      if (c.variants) {
+        const best = Math.max(...c.variants.map(v => tally(st, v.reportedBy).pct));
+        return { score: best - 0.5, html: `<div class="claim"><div class="dispute">
+          <div class="dispute-title">${esc(c.text)} <span class="pill warn">Sources differ</span></div>
+          <div class="variants">${c.variants.map(v => `<div class="variant">${claimRow(st, v.text, v.reportedBy)}</div>`).join("")}</div>
+          ${c.note ? `<div class="note">${esc(c.note)}</div>` : ""}</div></div>` };
+      }
+      return { score: tally(st, c.reportedBy).pct, html: claimRow(st, c.text, c.reportedBy, c.note) };
+    }).sort((a, b) => b.score - a.score).map(x => x.html).join("");
+  }
+
+  function languageHtml(st) {
+    const L = st.language;
+    if (!L || !L.sources || !L.sources.length) return "";
+    const rows = L.sources.slice().sort((a, b) => b.index - a.index).map(r => {
+      const s = src(st, r.id);
+      const words = (r.top || []).map(([w, t, k]) => `<span class="wchip">${esc(w)} <i>${esc(TYPE_LABEL[t] || t)}${k > 1 ? " ×" + k : ""}</i></span>`).join("");
+      return `<div class="tone-row">
+        <div class="tone-name">${esc(s.outlet)}<small>${esc(r.label)} · headline ${esc(r.headlineLabel.toLowerCase())} · ${esc(r.basis)}${r.lowConfidence ? " · short text, low confidence" : ""}</small></div>
+        <div class="tone-wrap"><div class="tone-track"></div>
+          <div class="tone-fill" style="width:${r.index}%;background:${toneColour(r.index)}"></div>
+          <div class="tone-head" style="left:calc(${r.headlineIndex}% - 2px)" title="Headline: ${r.headlineIndex}"></div></div>
+        <div class="tone-num" title="Emotive score 0-100">${r.index}</div>
+        ${words ? `<div class="tone-words">${words}</div>` : ""}
+      </div>`;
+    }).join("");
+    const framing = (st.framing || []).length ? `<h3 class="section-h">Word choices that frame the event</h3>
+      <ul class="check-list">${st.framing.map(f => `<li><strong>${esc(src(st, f.source).outlet || f.source)}:</strong> ${esc(f.text)}</li>`).join("")}</ul>` : "";
+    return `<section id="language"><h2>Language</h2>
+      <p class="h-sub">How much each source uses words that push a feeling or a judgement. 0 is plain reporting. The bar is the article; the dark mark is its headline. Average ${L.mean}, range ${L.min}–${L.max}.</p>
+      <div class="card pad">${rows}
+        <div class="legend"><span style="--c:var(--tone-0)">Neutral 0–19</span><span style="--c:var(--tone-1)">Mild 20–39</span><span style="--c:var(--tone-2)">Marked 40–59</span><span style="--c:var(--tone-3)">Strong 60+</span></div>
+        ${framing}</div>
+      <p class="note">A word-list count, not a verdict. It cannot see sarcasm or context, and a war report will use some strong words because the events are strong. <a href="#/method">How the score works</a>.</p>
+    </section>`;
+  }
+
+  // Fact-checks from Snopes that match this story by word similarity. Snopes rates one claim,
+  // not the whole story, so the claim is shown next to the rating, with a link to Snopes's page.
+  function factChecksHtml(st) {
+    const fcs = st.factChecks || [];
+    if (!fcs.length) return "";
+    return `<section id="factchecks"><h2>Fact-checks</h2>
+      <p class="h-sub">Snopes has checked claims related to this story. Each rating is Snopes's verdict on one claim, not on this story or its sources.</p>
+      <div class="fc-list">${fcs.map(f => `<a class="card fc" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">
+        <div class="fc-rating"><span class="fc-label">${esc(f.rating || "Report")}</span><span class="fc-by">Snopes${f.date ? " · " + esc(f.date) : ""}</span></div>
+        <div class="fc-body"><div class="fc-title">${esc(f.title)}</div>
+          ${f.claim ? `<div class="fc-claim"><b>Claim checked:</b> ${esc(f.claim)}</div>` : ""}
+          <div class="fc-go">Read the full fact-check on Snopes →</div></div></a>`).join("")}</div>
+      <p class="note">Matched automatically by shared words, so a match can be loose. Ratings belong to Snopes; read their page for the evidence.</p>
+    </section>`;
+  }
+
+  function renderStory(st) {
+    document.title = st.title + " — Buller";
+    const cs = counted(st);
+    const strong = st.claims.filter(c => !c.variants && tally(st, c.reportedBy).pct > 50).length;  // backed by most sources
+    const consensus = st.claims.length ? Math.round(strong / st.claims.length * 100) : 0;
+    const disputed = st.claims.filter(c => c.variants).length;
+    const regions = [...new Set(cs.map(s => s.region).filter(Boolean))];
+    const L = st.language;
+    const p = st.primarySource;
+
+    const heads = (st.headlineChecks || []).map(h => `<div class="card pad">
+      <div class="muted">What was said (as reported by ${esc(src(st, h.quoteSource).outlet || "")}):</div>
+      <div class="quote">“${esc(h.quote)}”</div>
+      <ul class="check-list">${h.findings.map(f => `<li><strong>${esc(src(st, f.source).outlet || f.source)}:</strong> ${esc(f.text)}</li>`).join("")}</ul></div>`).join("");
+
+    const sources = st.sources.map(s => `<div class="card source">
+      <div class="s-outlet">${badges([s.outlet], 1)} <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.outlet)}</a></div>
+      <div class="s-head">${esc(s.headline)}</div>
+      <div class="s-meta">${esc(s.region || "")}${s.region ? " · " : ""}${esc(s.date || "")}<br>
+        <span class="pill ${COUNTED.includes(s.status) ? "" : "warn"}">${esc(STATUS[s.status] || s.status)}</span>
+        ${s.copyOf ? "of " + esc(src(st, s.copyOf).outlet || s.copyOf) : ""}
+        ${s.reusesFrom ? "Reuses " + s.reusesFrom.map(r => esc(src(st, r).outlet || r)).join(", ") : ""}</div></div>`).join("");
+
+    const fcHtml = factChecksHtml(st);
+    const toc = [["account", "Combined account"], ["claims", "Claim by claim"], heads ? ["headlines", "Headlines"] : null,
+      fcHtml ? ["factchecks", "Fact-checks"] : null, L ? ["language", "Language"] : null, ["sources", "Sources"]].filter(Boolean);
+
+    app.innerHTML = `
+      <a class="back" href="#/">← All stories</a>
+      <div class="story-head">
+        <span class="chip-cat ${esc(st.category)}">${esc(CATS[st.category] || "Story")}</span>
+        ${st.draft ? '<span class="pill warn">Draft: thin coverage</span>' : ""}
+        <h1>${esc(st.title)}</h1>
+        <div class="meta">${cs.length} sources compared${regions.length ? " from " + regions.length + " region" + (regions.length > 1 ? "s" : "") : ""} · updated ${esc(ago(st.updatedAt || st.updated))}</div>
+      </div>
+      <div class="stats">
+        <div class="card">${gauge(consensus, consensus + "%", agreeColour(consensus), "Consensus", `${strong} of ${st.claims.length} claims are backed by most sources`)}</div>
+        <div class="card">${gauge(Math.min(100, disputed * 25), String(disputed), "var(--tone-2)", "Disputed points", "sources give different versions")}</div>
+        ${L ? `<div class="card">${gauge(L.mean, String(L.mean), toneColour(L.mean), "Language: " + toneLabel(L.mean), "emotive score, range " + L.min + "–" + L.max)}</div>` : ""}
+        ${p ? `<div class="card"><div class="g-label"><b>Primary source</b>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.label)}</a>` : esc(p.label)}
+          <br><span class="pill ${p.status === "not-checked" ? "warn" : ""}">${p.status === "not-checked" ? "Not yet checked" : "Checked"}</span>
+          ${p.note ? `<div class="note">${esc(p.note)}</div>` : ""}</div></div>` : ""}
+      </div>
+      <div class="story-layout">
+        <nav class="toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#/story/${encodeURIComponent(st.id)}" data-jump="${id}">${t}</a>`).join("")}</nav>
+        <div class="story-body">
+          <section id="account"><h2>Combined account</h2>
+            <p class="h-sub">Written in our own words from the claims below. Shared points first, differences last.</p>
+            <div class="card account">${st.summary.map(s => `<p>${esc(s)}</p>`).join("")}</div></section>
+          <section id="claims"><h2>Claim by claim</h2>
+            <p class="h-sub">How many of the ${cs.length} sources state each claim. Tap an outlet to read the original.</p>
+            <div class="card claims">${claimsHtml(st)}</div></section>
+          ${heads ? `<section id="headlines"><h2>Headline vs. what was said</h2>${heads}</section>` : ""}
+          ${fcHtml}
+          ${languageHtml(st)}
+          <section id="sources"><h2>Sources</h2>
+            <p class="h-sub">${st.sources.length} found · ${cs.length} counted. Copies and sites we could not read are listed but not counted.</p>
+            <div class="sources">${sources}</div></section>
+        </div>
+      </div>`;
+    // In-page links use a click handler, because the # part of the URL is the router's.
+    app.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      document.getElementById(a.dataset.jump).scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  // ---------- method page ----------
+
+  async function renderMethod() {
+    document.title = "How it works — Buller";
+    if (!LEX) { try { LEX = await getJSON("data/lexicon.json"); } catch (e) { LEX = null; } }
+    const lex = LEX ? Object.keys(LEX.weights).map(t => `<h3>${esc(TYPE_LABEL[t] || t)} <span class="muted">· weight ${LEX.weights[t]}</span></h3>
+      <p class="muted">${esc((LEX._notes || {})[t] || "")}</p>
+      <div class="lex-list">${(LEX[t] || []).map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>`).join("") : "";
+    app.innerHTML = `<div class="prose">
+      <h1 class="story-head" style="font:700 2rem var(--serif);border:0">How it works</h1>
+      <h2>What we are for</h2>
+      <p><em>Buller</em> is Scots for a loud roar, and for blustering talk and nonsense. This site is here to cut through it.</p>
+      <p>Most people now get their news from a few outlets, chosen for them by feeds and algorithms. Each outlet curates the story, and many tell it in a way that steers how the reader feels about it.</p>
+      <p>We pull the coverage of one event from many outlets in many countries and analyse it as one set of data. You see what most sources say, where they differ, and how they say it, side by side.</p>
+      <p>No site can be free of every agenda, and we say ours openly: we look for the truth, but we do not define it. We cannot prove what is true. We can only show what was said, find what the sources have in common, and measure the language they use. The conclusion is yours to make.</p>
+      <h2>How a story is made</h2>
+      <ol class="steps">
+        <li><strong>Find.</strong> Every 3 hours we read public news feeds from outlets in the UK, Europe, the USA, the Middle East, Asia and Australia, in three sections: science, politics and technology.</li>
+        <li><strong>Group.</strong> Articles about the same event become one story, by the words they share. A story needs at least 3 different outlets.</li>
+        <li><strong>Remove copies.</strong> A syndicated copy counts once, under the original.</li>
+        <li><strong>Split into claims.</strong> Each article is broken into short factual claims, in neutral words.</li>
+        <li><strong>Count.</strong> For each claim we count the sources that state it. The percentage is that count divided by the sources we could read.</li>
+        <li><strong>Show differences.</strong> When sources give different versions of a point, each version gets its own count.</li>
+        <li><strong>Measure language.</strong> A word-list check scores how emotive each source is (see below).</li>
+        <li><strong>Link.</strong> Every claim links to the articles that state it.</li>
+      </ol>
+      <h2>Limits</h2>
+      <p>Many sources saying something does not prove it. Outlets often copy one report. That is why we show counts, not only percentages, and point to the primary source when one exists.</p>
+      <p>We respect robots.txt. If a site does not allow automated reading, we list it as not read and do not count it. We never get around paywalls or blocks.</p>
+      <p>The combined account uses our own words. A story is rejected automatically if it repeats 12 or more words in a row from any source.</p>
+      <h2>Fact-checks</h2>
+      <p>When <a href="https://www.snopes.com/" target="_blank" rel="noopener noreferrer">Snopes</a> has checked a claim related to a story, we show their rating and link to their page. We match fact-checks to stories by shared words and dates, so a match can be loose. The rating is Snopes's verdict on one claim, not ours, and not a verdict on the story. We take only the rating, the title, the checked claim and the link; Snopes's text is never used to write our stories.</p>
+      <h2>The language score</h2>
+      <p>We count words that tell the reader how to feel or what to think, rather than what happened. Each type has a weight. The weighted count per 100 words becomes a score from 0 to 100, on a curve, so a single word cannot max it out. The headline is scored apart, because a calm article under a heated headline is common.</p>
+      <p><strong>Neutral</strong> 0–19 · <strong>Mild</strong> 20–39 · <strong>Marked</strong> 40–59 · <strong>Strong</strong> 60+</p>
+      <p>Only the outlet's own words count: text inside double quotation marks is the speaker's, so it is left out. It is a count, not a verdict. It cannot see sarcasm or context. "Speculation" words are shown on their own and do not add to the score. These are the current lists${LEX ? " (version " + esc(LEX.version) + ")" : ""}:</p>
+      ${lex}
+    </div>`;
+  }
+
+  // ---------- router ----------
+
+  async function route() {
+    const parts = location.hash.replace(/^#\/?/, "").split("/");
+    document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === (parts[0] === "method" ? "method" : "home")));
+    try {
+      if (parts[0] === "method") { await renderMethod(); }
+      else if (parts[0] === "story" && parts[1]) {
+        app.innerHTML = `<div class="empty">Loading…</div>`;
+        renderStory(await getJSON("data/stories/" + encodeURIComponent(decodeURIComponent(parts[1])) + ".json"));
+      } else {
+        if (!INDEX) INDEX = await getJSON("data/index.json");
+        renderList();
+      }
+    } catch (e) {
+      app.innerHTML = `<div class="card empty">This page could not be loaded. <a href="#/">Back to stories</a></div>`;
+    }
+    if (INDEX) document.getElementById("generated").textContent = "Last update: " + new Date(INDEX.generated).toLocaleString("en-GB");
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
