@@ -250,3 +250,22 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .uf-teaser { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-top: 26px; padding: 16px 20px; text-decoration: none; color: var(--ink-2); border-left: 5px solid var(--tone-2); }
 .uf-teaser strong { font: 700 1.1rem var(--serif); color: var(--ink); }
 @media (max-width: 560px) { .uf-item { grid-template-columns: 40px 1fr; } .uf-item .badges { display: none; } }
+
+/* Updates: when a story was written and updated, and the record of its versions (newest first). */
+.pill.upd-pill { border-color: var(--accent); color: var(--accent); }
+.meta a { color: inherit; }
+.upd-latest { margin-top: 12px; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--agree-bg); border-radius: 0 8px 8px 0; font-size: .92rem; color: var(--ink-2); line-height: 1.5; }
+.upd-latest a { margin-left: 6px; white-space: nowrap; }
+.upd-list { list-style: none; margin: 0; }
+.upd { position: relative; padding: 4px 0 18px 22px; border-left: 2px solid var(--line); }
+.upd:last-child { padding-bottom: 2px; }
+.upd::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--line); }
+.upd.now::before { background: var(--accent); border-color: var(--accent); }
+.upd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.upd-time { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.upd-note { margin: 6px 0; color: var(--ink-2); }
+.upd-change { font-size: .9rem; margin-top: 6px; }
+.upd-change ul { margin: 4px 0 0; padding-left: 18px; }
+.upd-old { margin-top: 8px; font-size: .92rem; }
+.upd-old summary { cursor: pointer; color: var(--accent); }
+.upd-old p { margin: 8px 0; color: var(--ink-2); }

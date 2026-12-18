@@ -45,6 +45,14 @@
     return d < 8 ? d + " d ago" : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   }
 
+  // A full date and time in the reader's own time zone, with the zone named: "18 Dec 2026, 14:36 GMT".
+  function when(iso) {
+    const t = Date.parse(iso);
+    if (!t) return iso || "";
+    return new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric",
+      hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+  }
+
   // A stable colour per outlet, from its name, so the same outlet always looks the same.
   function outletColour(name) {
     let h = 0;
@@ -85,12 +93,13 @@
     const inner = `
       <span class="chip-cat ${cat}">${esc(CATS[cat] || "Story")}</span>
       ${s.draft ? '<span class="pill warn">Draft</span>' : ""}
+      ${(s.version || 1) > 1 ? `<span class="pill upd-pill" title="Written ${esc(when(s.writtenAt))}. Updated ${esc(when(s.updatedAt))}.">Updated</span>` : ""}
       ${(s.factChecks || []).length ? `<span class="pill fc-pill" title="A related claim was rated by Snopes">Snopes: ${esc(s.factChecks[0].rating)}</span>` : ""}
       <h3>${esc(s.title)}</h3>
       <p class="lede">${esc(s.lede || "")}</p>
       <div class="card-foot">
         ${badges(s.outlets || [], 5)}
-        <span>${s.sourcesCounted} sources${s.regions && s.regions.length > 1 ? " · " + s.regions.length + " regions" : ""} · ${esc(ago(s.updatedAt))}</span>
+        <span>${s.sourcesCounted} sources${s.regions && s.regions.length > 1 ? " · " + s.regions.length + " regions" : ""} · ${((s.version || 1) > 1 ? "updated " : "written ") + esc(ago(s.updatedAt))}</span>
       </div>`;
     if (!hero) return `<a class="card story-card ${cat}" href="#/story/${encodeURIComponent(s.id)}">${inner}</a>`;
     return `<div class="card hero">
@@ -204,6 +213,53 @@
     </section>`;
   }
 
+  // ---------- versions ----------
+  // The pipeline gives each story writtenAt, updatedAt, version and history (newest first). Each history
+  // entry has its time, a note on what changed, the sources and claims it added or removed, and the
+  // account as it read in that version. Old stories may have no history: they show as version 1.
+
+  function history(st) {
+    if (st.history && st.history.length) return st.history;
+    return [{ version: 1, at: st.writtenAt || st.updatedAt || st.updated, note: "", summary: st.summary }];
+  }
+
+  function timesHtml(st) {
+    const v = st.version || 1;
+    const written = st.writtenAt || st.updatedAt || st.updated;
+    const parts = [`<span title="${esc(when(written))}">Written ${esc(when(written))}</span>`];
+    if (v > 1) parts.push(`<a href="#/story/${encodeURIComponent(st.id)}" data-jump="updates"><b>Updated ${esc(when(st.updatedAt))}</b> (version ${v})</a>`);
+    return parts.join(" &middot; ");
+  }
+
+  function latestUpdateHtml(st) {
+    const h = history(st);
+    if ((st.version || 1) < 2 || !h[0] || !h[0].note) return "";
+    return `<div class="upd-latest"><span class="pill upd-pill">Update</span> <b>${esc(when(h[0].at))}:</b> ${esc(h[0].note)}
+      <a href="#/story/${encodeURIComponent(st.id)}" data-jump="updates">See all changes</a></div>`;
+  }
+
+  function changeList(label, items) {
+    return items && items.length ? `<div class="upd-change"><span class="muted">${label}:</span><ul>${items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
+  }
+
+  function updatesHtml(st) {
+    const h = history(st);
+    const rows = h.map((e, i) => `<li class="upd${i === 0 ? " now" : ""}">
+        <div class="upd-head"><b>Version ${esc(e.version)}</b>${i === 0 ? ' <span class="pill">Current</span>' : ""}
+          <span class="upd-time">${esc(when(e.at))}</span></div>
+        ${e.note ? `<p class="upd-note">${esc(e.note)}</p>` : ""}
+        ${e.sourcesAdded && e.sourcesAdded.length ? `<div class="upd-change"><span class="muted">Sources added:</span> ${e.sourcesAdded.map(esc).join(", ")}</div>` : ""}
+        ${e.sourcesRemoved && e.sourcesRemoved.length ? `<div class="upd-change"><span class="muted">Sources no longer used:</span> ${e.sourcesRemoved.map(esc).join(", ")}</div>` : ""}
+        ${changeList("New claims", e.claimsAdded)}
+        ${changeList("Claims removed or reworded", e.claimsRemoved)}
+        ${i > 0 && e.summary && e.summary.length ? `<details class="upd-old"><summary>The combined account in version ${esc(e.version)}${e.outlets ? ", from " + e.outlets.length + " sources" : ""}</summary>
+          ${e.title && e.title !== st.title ? `<p><b>${esc(e.title)}</b></p>` : ""}${e.summary.map(s => `<p>${esc(s)}</p>`).join("")}</details>` : ""}
+      </li>`).join("");
+    return `<section id="updates"><h2>Updates</h2>
+      <p class="h-sub">When more sources report the event, we write the story again. Each version is kept here, newest first, so you can see how the story changed. Times are in your time zone.</p>
+      <ol class="card pad upd-list">${rows}</ol></section>`;
+  }
+
   function renderStory(st) {
     document.title = st.title + " — Buller";
     const cs = counted(st);
@@ -229,7 +285,7 @@
 
     const fcHtml = factChecksHtml(st);
     const toc = [["account", "Combined account"], ["claims", "Claim by claim"], heads ? ["headlines", "Headlines"] : null,
-      fcHtml ? ["factchecks", "Fact-checks"] : null, L ? ["language", "Language"] : null, ["sources", "Sources"]].filter(Boolean);
+      fcHtml ? ["factchecks", "Fact-checks"] : null, L ? ["language", "Language"] : null, ["updates", "Updates"], ["sources", "Sources"]].filter(Boolean);
 
     app.innerHTML = `
       <a class="back" href="#/">← All stories</a>
@@ -237,7 +293,8 @@
         <span class="chip-cat ${esc(st.category)}">${esc(CATS[st.category] || "Story")}</span>
         ${st.draft ? '<span class="pill warn">Draft: thin coverage</span>' : ""}
         <h1>${esc(st.title)}</h1>
-        <div class="meta">${cs.length} sources compared${regions.length ? " from " + regions.length + " region" + (regions.length > 1 ? "s" : "") : ""} · updated ${esc(ago(st.updatedAt || st.updated))}</div>
+        <div class="meta">${cs.length} sources compared${regions.length ? " from " + regions.length + " region" + (regions.length > 1 ? "s" : "") : ""} · ${timesHtml(st)}</div>
+        ${latestUpdateHtml(st)}
       </div>
       <div class="stats">
         <div class="card">${gauge(consensus, consensus + "%", agreeColour(consensus), "Consensus", `${strong} of ${st.claims.length} claims are backed by most sources`)}</div>
@@ -259,6 +316,7 @@
           ${heads ? `<section id="headlines"><h2>Headline vs. what was said</h2>${heads}</section>` : ""}
           ${fcHtml}
           ${languageHtml(st)}
+          ${updatesHtml(st)}
           <section id="sources"><h2>Sources</h2>
             <p class="h-sub">${st.sources.length} found · ${cs.length} counted. Copies and sites we could not read are listed but not counted.</p>
             <div class="sources">${sources}</div></section>
@@ -349,7 +407,7 @@
       <h2>How a story is made</h2>
       <ol class="steps">
         <li><strong>Find.</strong> Every 3 hours we read public news feeds from outlets in the UK, Europe, the USA, the Middle East, Asia and Australia, in three sections: science, politics and technology.</li>
-        <li><strong>Group.</strong> Articles about the same event become one story, by the words they share. A story needs at least 3 different outlets.</li>
+        <li><strong>Group.</strong> Articles about the same event become one story, by the words they share. A story needs at least 2 different outlets.</li>
         <li><strong>Remove copies.</strong> A syndicated copy counts once, under the original.</li>
         <li><strong>Split into claims.</strong> Each article is broken into short factual claims, in neutral words.</li>
         <li><strong>Count.</strong> For each claim we count the sources that state it. The percentage is that count divided by the sources we could read.</li>
@@ -361,6 +419,8 @@
       <p>Many sources saying something does not prove it. Outlets often copy one report. That is why we show counts, not only percentages, and point to the primary source when one exists.</p>
       <p>We respect robots.txt. If a site does not allow automated reading, we list it as not read and do not count it. We never get around paywalls or blocks.</p>
       <p>The combined account uses our own words. A story is rejected automatically if it repeats 12 or more words in a row from any source.</p>
+      <h2>Updates</h2>
+      <p>Each story shows when it was first written and, if it changed, when it was last updated. When more outlets report an event, we write its story again from all the sources. The new version must say what changed. We never delete an old version: the story's <strong>Updates</strong> section lists every version, newest first, with its time, the note on what changed, the sources and claims it added or removed, and the combined account as it read then.</p>
       <h2>Unfiltered</h2>
       <p>The <a href="#/unfiltered">Unfiltered</a> page lists every other recent headline from the same feeds, with a link to the article. We have not analysed these. They are there so you can see what else journalists are reporting. When we analyse an event, its source articles move off Unfiltered and into a story.</p>
       <h2>Fact-checks</h2>
