@@ -16,7 +16,8 @@
     emotive: "emotive", loaded: "loaded", attribution: "attribution verb", intensifier: "intensifier",
     absolute: "absolute", contextual: "context word", speculation: "speculation"
   };
-  let INDEX = null, LEX = null;
+  let INDEX = null, LEX = null, UNF = null;
+  let ufFilter = "all", ufQuery = "";
   let filter = "all";
 
   // ---------- helpers ----------
@@ -116,7 +117,9 @@
       const [first, ...rest] = list;
       body = card(first, true) + (rest.length ? `<div class="section-h">More stories</div><div class="grid">${rest.map(s => card(s)).join("")}</div>` : "");
     }
-    app.innerHTML = `<div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div><div class="section-h">Latest</div>${body}`;
+    app.innerHTML = `<div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div><div class="section-h">Latest</div>${body}
+      <a class="card uf-teaser" href="#/unfiltered"><strong>Unfiltered</strong>
+        <span>Every other headline from the last day and a half, not yet analysed by Buller. Read with care →</span></a>`;
     app.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { filter = b.dataset.cat; renderList(); }));
   }
 
@@ -268,6 +271,66 @@
     }));
   }
 
+  // ---------- unfiltered page ----------
+  // Every recent headline that Buller has not analysed, with a link to the original.
+  // Articles used as sources in a written story are left out by the pipeline; they are on the Stories page.
+
+  function dayLabel(iso) {
+    const d = new Date(iso), now = new Date();
+    const y = new Date(now); y.setDate(now.getDate() - 1);
+    if (d.toDateString() === now.toDateString()) return "Today";
+    if (d.toDateString() === y.toDateString()) return "Yesterday";
+    return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  }
+
+  function renderUnfilteredList() {
+    const q = ufQuery.trim().toLowerCase();
+    const items = UNF.items.filter(i => (ufFilter === "all" || i.category === ufFilter) &&
+      (!q || (i.title + " " + i.outlet + " " + (i.region || "")).toLowerCase().includes(q)));
+    const box = document.getElementById("uf-list");
+    if (!items.length) { box.innerHTML = `<div class="card empty">No headlines match.</div>`; return; }
+    let html = "", day = "";
+    for (const i of items) {
+      const d = dayLabel(i.published);
+      if (d !== day) { html += `${day ? "</div>" : ""}<div class="section-h">${esc(d)}</div><div class="card uf-day">`; day = d; }
+      const t = new Date(i.published).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      html += `<div class="uf-item">
+        <span class="uf-time">${esc(t)}</span>
+        ${badges([i.outlet], 1)}
+        <div class="uf-main">
+          <a class="uf-title" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>
+          <div class="uf-meta"><span class="chip-cat ${esc(i.category)}">${esc(CATS[i.category] || "")}</span> ${esc(i.outlet)}${i.region ? " · " + esc(i.region) : ""}
+            ${i.story ? ` · <a class="uf-story" href="#/story/${encodeURIComponent(i.story.id)}">Buller has analysed this event →</a>` : ""}</div>
+        </div></div>`;
+    }
+    box.innerHTML = html + "</div>";
+  }
+
+  async function renderUnfiltered() {
+    document.title = "Unfiltered — Buller";
+    if (!UNF) UNF = await getJSON("data/unfiltered.json");
+    const counts = k => k === "all" ? UNF.items.length : UNF.items.filter(i => i.category === k).length;
+    const tabs = [["all", "All headlines"], ...Object.entries(CATS)].map(([k, v]) =>
+      `<button class="tab" data-cat="${k}" aria-pressed="${ufFilter === k}">${k !== "all" ? `<span class="dot ${k}"></span>` : ""}${v}
+        <span class="muted">${counts(k)}</span></button>`).join("");
+    app.innerHTML = `
+      <div class="uf-warning card" role="note">
+        <strong>Unfiltered: not analysed.</strong>
+        These are headlines from the last ${UNF.windowHours} hours, as the outlets published them. Buller has not compared, checked or scored them.
+        Headlines often say more than the article supports. Read the original before you rely on one.
+        Stories that Buller has analysed are on the <a href="#/">Stories</a> page.
+      </div>
+      <div class="uf-tools">
+        <div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div>
+        <input class="uf-search" type="search" placeholder="Search headlines, outlets, regions" aria-label="Search headlines" value="${esc(ufQuery)}">
+      </div>
+      <div id="uf-list"></div>`;
+    app.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { ufFilter = b.dataset.cat; renderUnfiltered(); }));
+    const input = app.querySelector(".uf-search");
+    input.addEventListener("input", () => { ufQuery = input.value; renderUnfilteredList(); });
+    renderUnfilteredList();
+  }
+
   // ---------- method page ----------
 
   async function renderMethod() {
@@ -298,6 +361,8 @@
       <p>Many sources saying something does not prove it. Outlets often copy one report. That is why we show counts, not only percentages, and point to the primary source when one exists.</p>
       <p>We respect robots.txt. If a site does not allow automated reading, we list it as not read and do not count it. We never get around paywalls or blocks.</p>
       <p>The combined account uses our own words. A story is rejected automatically if it repeats 12 or more words in a row from any source.</p>
+      <h2>Unfiltered</h2>
+      <p>The <a href="#/unfiltered">Unfiltered</a> page lists every other recent headline from the same feeds, with a link to the article. We have not analysed these. They are there so you can see what else journalists are reporting. When we analyse an event, its source articles move off Unfiltered and into a story.</p>
       <h2>Fact-checks</h2>
       <p>When <a href="https://www.snopes.com/" target="_blank" rel="noopener noreferrer">Snopes</a> has checked a claim related to a story, we show their rating and link to their page. We match fact-checks to stories by shared words and dates, so a match can be loose. The rating is Snopes's verdict on one claim, not ours, and not a verdict on the story. We take only the rating, the title, the checked claim and the link; Snopes's text is never used to write our stories.</p>
       <h2>The language score</h2>
@@ -312,9 +377,11 @@
 
   async function route() {
     const parts = location.hash.replace(/^#\/?/, "").split("/");
-    document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === (parts[0] === "method" ? "method" : "home")));
+    const navKey = parts[0] === "method" ? "method" : parts[0] === "unfiltered" ? "unfiltered" : "home";
+    document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
     try {
       if (parts[0] === "method") { await renderMethod(); }
+      else if (parts[0] === "unfiltered") { await renderUnfiltered(); }
       else if (parts[0] === "story" && parts[1]) {
         app.innerHTML = `<div class="empty">Loading…</div>`;
         renderStory(await getJSON("data/stories/" + encodeURIComponent(decodeURIComponent(parts[1])) + ".json"));

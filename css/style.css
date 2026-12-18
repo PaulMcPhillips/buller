@@ -234,3 +234,19 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .fc-claim { font-size: .9rem; color: var(--ink-2); margin-top: 4px; }
 .fc-go { font-size: .85rem; color: var(--accent); margin-top: 8px; }
 @media (max-width: 560px) { .fc { grid-template-columns: 1fr; } .fc-rating { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 8px; } }
+
+/* Unfiltered: plain list of headlines that Buller has not analysed. */
+.uf-warning { margin: 24px 0 6px; padding: 16px 18px; border-left: 5px solid var(--tone-2); line-height: 1.55; }
+.uf-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.uf-search { flex: 1 1 240px; max-width: 360px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); font: inherit; font-size: .92rem; }
+.uf-day { padding: 4px 18px; }
+.uf-item { display: grid; grid-template-columns: 48px 28px 1fr; gap: 10px; align-items: start; padding: 11px 0; border-top: 1px solid var(--line-2); }
+.uf-item:first-child { border-top: 0; }
+.uf-time { font-size: .8rem; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.uf-title { color: var(--ink); text-decoration: none; font: 600 1rem/1.4 var(--serif); }
+.uf-title:hover { color: var(--accent); text-decoration: underline; }
+.uf-meta { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+.uf-story { font-weight: 600; }
+.uf-teaser { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-top: 26px; padding: 16px 20px; text-decoration: none; color: var(--ink-2); border-left: 5px solid var(--tone-2); }
+.uf-teaser strong { font: 700 1.1rem var(--serif); color: var(--ink); }
+@media (max-width: 560px) { .uf-item { grid-template-columns: 40px 1fr; } .uf-item .badges { display: none; } }
