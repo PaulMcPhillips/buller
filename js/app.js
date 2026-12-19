@@ -8,7 +8,7 @@
   const app = document.getElementById("app");
   const COUNTED = ["checked", "excerpt"];  // duplicates and blocked sources are listed, not counted
   // Sections, in the order of the filter tabs. "politics" is world politics; UK and Scotland have their own.
-  const CATS = { politics: "World", uk: "UK", scotland: "Scotland", economy: "Economy", health: "Health", science: "Science", technology: "Technology" };
+  const CATS = { politics: "World", uk: "UK", scotland: "Scotland", economy: "Economy", health: "Health", science: "Science", technology: "Technology", crime: "Crime" };
   const STATUS = {
     checked: "Article read", excerpt: "Feed summary only",
     blocked: "Not read: site does not allow automated reading", duplicate: "Copy of another source"
@@ -486,7 +486,7 @@
       <p>No site can be free of every agenda, and we say ours openly: we look for the truth, but we do not define it. We cannot prove what is true. We can only show what was said, find what the sources have in common, and measure the language they use. The conclusion is yours to make.</p>
       <h2>How a story is made</h2>
       <ol class="steps">
-        <li><strong>Find.</strong> Every 3 hours we read public news feeds from outlets in the UK, Europe, the USA, the Middle East, Asia and Australia, in seven sections: world politics, the UK, Scotland, the economy, health, science and technology. Scottish outlets include BBC Scotland, STV News, The Herald, The Scotsman, The National, the Daily Record and The Press and Journal.</li>
+        <li><strong>Find.</strong> Every 3 hours we read public news feeds from outlets in the UK, Europe, the USA, the Middle East, Asia and Australia, in eight sections: world politics, the UK, Scotland, the economy, health, science, technology and crime. Scottish outlets include BBC Scotland, STV News, The Herald, The Scotsman, The National, the Daily Record and The Press and Journal.</li>
         <li><strong>Group.</strong> Articles about the same event become one story, by the words they share. A story needs at least 2 different outlets.</li>
         <li><strong>Remove copies.</strong> A syndicated copy counts once, under the original.</li>
         <li><strong>Split into claims.</strong> Each article is broken into short factual claims, in neutral words.</li>
