@@ -1,4 +1,4 @@
-// Buller front end (repo: crosscheck). Plain JavaScript, no build step, so any static host can serve it.
+// Buller front end (repo: bullernews). Plain JavaScript, no build step, so any static host can serve it.
 // Data comes from the aggregator: data/index.json (list), data/stories/<id>.json (one story),
 // data/lexicon.json (the word lists for the language check).
 
