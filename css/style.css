@@ -2,7 +2,7 @@
    Rules for colour:
    - Agreement uses one blue scale. Language tone uses one grey-to-amber scale.
    - No red/green anywhere in the data, so nothing reads as "good source / bad source".
-   - Category colours only label the section (world politics, UK, Scotland, science, technology). */
+   - Category colours only label the section (world politics, UK, Scotland, economy, health, science, technology). */
 
 :root {
   --bg: #f6f5f1;
@@ -27,6 +27,8 @@
   --cat-uk: #a03c5e;
   --cat-scotland: #4a6274;
   --cat-technology: #b4691f;
+  --cat-economy: #3f7a3a;
+  --cat-health: #b0413e;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(20, 33, 61, .06), 0 4px 16px rgba(20, 33, 61, .06);
   --serif: "Iowan Old Style", "Charter", "Georgia", "Cambria", serif;
@@ -57,6 +59,8 @@
     --cat-uk: #e07a9b;
     --cat-scotland: #9db4c6;
     --cat-technology: #e0a05c;
+  --cat-economy: #86c47f;
+  --cat-health: #e8908c;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
   }
 }
@@ -90,7 +94,9 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .dot.technology, .chip-cat.technology { --c: var(--cat-technology); }
 .dot.uk, .chip-cat.uk { --c: var(--cat-uk); }
 .dot.scotland, .chip-cat.scotland { --c: var(--cat-scotland); }
-.dot.science, .dot.politics, .dot.technology, .dot.uk, .dot.scotland { background: var(--c); }
+.dot.economy, .chip-cat.economy { --c: var(--cat-economy); }
+.dot.health, .chip-cat.health { --c: var(--cat-health); }
+.dot.science, .dot.politics, .dot.technology, .dot.uk, .dot.scotland, .dot.economy, .dot.health { background: var(--c); }
 
 /* ---------- story cards ---------- */
 .section-h { font: 600 .8rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 26px 0 12px; }
@@ -103,6 +109,8 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .story-card.technology { --c: var(--cat-technology); }
 .story-card.uk { --c: var(--cat-uk); }
 .story-card.scotland { --c: var(--cat-scotland); }
+.story-card.economy { --c: var(--cat-economy); }
+.story-card.health { --c: var(--cat-health); }
 .story-card h3 { font: 700 1.22rem/1.3 var(--serif); margin: 8px 0 8px; }
 .story-card .pill { align-self: flex-start; margin-top: 6px; }
 .story-card .lede { color: var(--ink-2); font-size: .95rem; margin: 0 0 14px; flex: 1; }
