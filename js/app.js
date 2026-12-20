@@ -286,7 +286,9 @@
         ${s.reusesFrom ? "Reuses " + s.reusesFrom.map(r => esc(src(st, r).outlet || r)).join(", ") : ""}</div></div>`).join("");
 
     const fcHtml = factChecksHtml(st);
-    const toc = [["account", "Combined account"], ["claims", "Claim by claim"], heads ? ["headlines", "Headlines"] : null,
+    const crossHtml = crossChecksHtml(st);
+    const toc = [["account", "Combined account"], crossHtml ? ["other", "Other Buller reporting"] : null,
+      ["claims", "Claim by claim"], heads ? ["headlines", "Headlines"] : null,
       fcHtml ? ["factchecks", "Fact-checks"] : null, L ? ["language", "Language"] : null, ["updates", "Updates"], ["sources", "Sources"]].filter(Boolean);
 
     app.innerHTML = `
@@ -313,6 +315,7 @@
           <section id="account"><h2>Combined account</h2>
             <p class="h-sub">Written in our own words from the claims below. Shared points first, differences last.</p>
             <div class="card account">${st.summary.map(s => `<p>${esc(s)}</p>`).join("")}</div></section>
+          ${crossHtml}
           <section id="claims"><h2>Claim by claim</h2>
             <p class="h-sub">How many of the ${cs.length} sources state each claim. Tap an outlet to read the original.</p>
             <div class="card claims">${claimsHtml(st)}</div></section>
@@ -517,6 +520,21 @@
       <p>Only the outlet's own words count: text inside double quotation marks is the speaker's, so it is left out. It is a count, not a verdict. It cannot see sarcasm or context. "Speculation" words are shown on their own and do not add to the score. These are the current lists${LEX ? " (version " + esc(LEX.version) + ")" : ""}:</p>
       ${lex}
     </div>`;
+  }
+
+  // ---------- other Buller reporting (cross-story check) ----------
+  // Notes where this story does not line up with another Buller story: a conflict, a claim that says more than
+  // other reporting supports, missing context, or the same event written twice. Each note links to that story.
+  const CROSS_LABEL = { conflict: "Conflicts with", overstated: "May overstate: compare", context: "Context in", sameEvent: "Same event as" };
+  function crossChecksHtml(st) {
+    const cc = st.crossChecks || [];
+    if (!cc.length) return "";
+    return `<section id="other"><h2>Other Buller reporting</h2>
+      <p class="h-sub">Where this story does not fully line up with our other stories. These notes compare our stories with each other. They do not add facts from outside the sources.</p>
+      <div class="card cross">${cc.map(x => `<div class="cross-item">
+        <span class="pill ${x.type === "conflict" || x.type === "overstated" ? "warn" : ""}">${esc(CROSS_LABEL[x.type] || "See also")}</span>
+        <a href="#/story/${encodeURIComponent(x.story)}">${esc(x.title || "another story")}</a>
+        <p>${esc(x.text)}</p></div>`).join("")}</div></section>`;
   }
 
   // ---------- router ----------
