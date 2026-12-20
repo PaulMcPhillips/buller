@@ -6,7 +6,47 @@
     <atom:link href="https://bullernews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>One story, many sources: what most sources agree on, where they differ, and a link to every original.</description>
     <language>en-gb</language>
-    <lastBuildDate>Sun, 20 Dec 2026 15:30:45 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 15:34:51 +0000</lastBuildDate>
+    <item>
+      <title>OpenAI launches Skydive, a tool that lets ChatGPT operate a computer in real time</title>
+      <link>https://bullernews.com/s/openai-launche-skydive-let-chatgpt-control-computer-282.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/openai-launche-skydive-let-chatgpt-control-computer-282.html</guid>
+      <category>Technology</category>
+      <pubDate>Sun, 20 Dec 2026 15:34:28 +0000</pubDate>
+      <description>OpenAI has launched Skydive, a feature that lets ChatGPT operate a computer from spoken or typed instructions. The tool watches a live video feed of the screen, and it clicks, types and moves between apps. Both sources say OpenAI does not keep the screen video or the microphone audio. Subscribers on the cheaper plan can try it for one hour a week until the new year. The Decoder gives OpenAI&#x27;s speed figures, safety checks and access rules in detail. Wired tested the tool on a mirrored iPhone and calls it both revolutionary and dangerous. The sources differ on Windows: The Decoder says Windows support comes later, and Wired says the tool runs on Windows now.</description>
+    </item>
+    <item>
+      <title>Two men die on the M6 near Lancaster after a lorry hits their broken-down van</title>
+      <link>https://bullernews.com/s/men-die-lorry-hits-broken-down-van-297.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/men-die-lorry-hits-broken-down-van-297.html</guid>
+      <category>UK</category>
+      <pubDate>Sun, 20 Dec 2026 15:34:28 +0000</pubDate>
+      <description>Two men were killed when a lorry ran into the back of their van, which had broken down on a motorway, police said. BBC News reports that the crash happened at about 02:00 GMT on Saturday on the M6 near Lancaster. The men, aged 33 and 56, died at the scene. Police said the two men were outside the van, in front of it, and the van was giving off smoke. The lorry driver was not hurt and is assisting the police. Sky News and the Belfast Telegraph give only a headline or a short summary here, so most details come from BBC News.</description>
+    </item>
+    <item>
+      <title>Ukraine strikes the Crimean Bridge again, and rail traffic stops</title>
+      <link>https://bullernews.com/s/ukraine-launche-attack-key-bridge-crimea-russia-296.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/ukraine-launche-attack-key-bridge-crimea-russia-296.html</guid>
+      <category>World</category>
+      <pubDate>Sun, 20 Dec 2026 15:33:53 +0000</pubDate>
+      <description>Ukraine attacked the bridge between Russia and occupied Crimea again on Sunday, and traffic on it stopped. Sergei Aksyonov, the Russian-installed head of Crimea, said Ukraine fired more than 200 drones and missiles. Ukraine&#x27;s General Staff said its forces carried out a multi-stage operation, and that rail traffic had completely stopped. Ukraine also hit the bridge on Friday. Strikes in November brought down part of the road bridge, so only trains have used it since. Russian attacks on Zaporizhzhia killed four people and injured 65, Ukrainian officials said. The attack came before holiday ceasefires agreed for Christmas, New Year and Orthodox Christmas. The sources measure the attack differently: Aksyonov gives over 200 drones and missiles, while the General Staff reports more than 20 strikes on the rail section.</description>
+    </item>
+    <item>
+      <title>Ursid meteor shower peaks on the night of 21 to 22 December under a bright Moon</title>
+      <link>https://bullernews.com/s/don%27t-miss-ursid-meteor-shower-peak-overnight-294.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/don%27t-miss-ursid-meteor-shower-peak-overnight-294.html</guid>
+      <category>Science</category>
+      <pubDate>Sun, 20 Dec 2026 15:33:52 +0000</pubDate>
+      <description>The Ursid meteor shower reaches its peak overnight on 21 to 22 December. Both sources say a nearly full Moon will hide the fainter meteors this year. The meteors come from dust left by Comet 8P/Tuttle, and the shower is active from 17 to 26 December. The radiant is in Ursa Minor, close to Polaris, and the best views come in the hours before dawn. The sources give different normal rates: Space.com says 10 to 15 meteors an hour, and Live Science says 5 to 10. They also describe past outbursts differently. Live Science adds that the Moon passes close to the Pleiades on 21 December.</description>
+    </item>
+    <item>
+      <title>OpenAI says its AI model has proved the Birch and Swinnerton-Dyer conjecture</title>
+      <link>https://bullernews.com/s/openai-claim-internal-model-cracked-another-major-295.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/openai-claim-internal-model-cracked-another-major-295.html</guid>
+      <category>Technology</category>
+      <pubDate>Sun, 20 Dec 2026 15:33:52 +0000</pubDate>
+      <description>OpenAI says an unreleased internal AI model has proved the Birch and Swinnerton-Dyer (BSD) conjecture, in the form that the Millennium Prize covers. BSD is about elliptic curves. It is one of seven Clay Mathematics Institute problems, and each has a $1 million prize. OpenAI posted a manuscript of about 900 pages and a proof in the Lean language to its public GitHub repository. The result covers the rank part of the conjecture, not the full formula. The Clay institute has not accepted the result, and its rules need publication and two years of scrutiny. The sources differ on checks: Scientific American says MIT mathematician Andrew Sutherland confirmed the Lean proof, while The Verge, The Decoder and The Next Web say no independent check is reported. Disclosure: Buller&#x27;s stories are written by Claude, which Anthropic makes. The sources name Anthropic&#x27;s earlier Riemann hypothesis claim, made with Claude.</description>
+    </item>
     <item>
       <title>Scotland expects a record number of people in prison on Christmas Day</title>
       <link>https://bullernews.com/s/prison-chief-extremely-concerned-unfortunate-record-broken-287.html</link>
@@ -366,46 +406,6 @@
       <category>UK</category>
       <pubDate>Sun, 20 Dec 2026 00:42:09 +0000</pubDate>
       <description>Twelve former Married at First Sight UK cast members have sent an open letter to Ofcom. They ask for a full, independent inquiry into participant welfare and complaint handling across all series. Channel 4 cancelled the show after a BBC Panorama programme reported rape allegations from two women and a third allegation of a non-consensual sex act. The men involved deny the allegations. Ofcom says it has an open fairness and privacy investigation and has made its guidance stronger. The BBC says a cast member was arrested in July, but The Guardian says June.</description>
-    </item>
-    <item>
-      <title>Mahamid Arabs expelled from Niger seek refuge in Nigeria and Chad</title>
-      <link>https://bullernews.com/s/thousand-arab-nomad-expelled-niger-seek-refuge-211.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/thousand-arab-nomad-expelled-niger-seek-refuge-211.html</guid>
-      <category>World</category>
-      <pubDate>Sun, 20 Dec 2026 00:42:09 +0000</pubDate>
-      <description>Thousands of Arab nomads expelled from Niger are arriving in Nigeria. DW reports that Niger&#x27;s military rulers ordered the Mahamid Arab community to leave by the end of the year. Border officials say about 13,000 have entered Nigeria&#x27;s Yobe state, and about 2,000 have gone to Chad. Niger accuses the group of arms trafficking and support for Islamists, but DW says it has shown no proof. The United Nations warned of a possible humanitarian emergency.</description>
-    </item>
-    <item>
-      <title>Sydney chosen to host Prince William&#x27;s Earthshot Prize in 2027</title>
-      <link>https://bullernews.com/s/royal-visit-australia-prince-william%27-environmental-prize-213.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/royal-visit-australia-prince-william%27-environmental-prize-213.html</guid>
-      <category>World</category>
-      <pubDate>Sun, 20 Dec 2026 00:42:09 +0000</pubDate>
-      <description>Sydney will host the Earthshot Prize, Prince William&#x27;s environmental award, in 2027. The prize gives £1 million each to five winners every year. William announced the choice in a video with well-known Australians, including Kylie Minogue and Cate Blanchett. He said the region faces many of the planet&#x27;s challenges, but people there are meeting them. William will likely attend, but a decision on an official visit has not been made. The sources give different ages for Prince George on the 2014 royal visit to Australia.</description>
-    </item>
-    <item>
-      <title>Qatar holds parade and festivities for its National Day</title>
-      <link>https://bullernews.com/s/photo-qatar-mark-national-patriotic-pride-public-215.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/photo-qatar-mark-national-patriotic-pride-public-215.html</guid>
-      <category>World</category>
-      <pubDate>Sun, 20 Dec 2026 00:42:09 +0000</pubDate>
-      <description>Qatar marked its National Day on 18 December. A military parade took place in Doha, and cultural events took place across the country. Al Jazeera says thousands of people lined the Corniche to watch. The day marks the unification of the country in 1878. Al Jazeera says these are the first celebrations since the death of the former emir, Sheikh Hamad bin Khalifa Al Thani.</description>
-    </item>
-    <item>
-      <title>Three teenagers arrested after disorder at Bluewater shopping centre in Kent</title>
-      <link>https://bullernews.com/s/multiple-arrest-made-disorder-break-kent-shopping-197.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/multiple-arrest-made-disorder-break-kent-shopping-197.html</guid>
-      <category>UK</category>
-      <pubDate>Sat, 19 Dec 2026 21:44:18 +0000</pubDate>
-      <description>Kent Police arrested three teenagers after disorder at Bluewater shopping centre near Dartford on Friday afternoon. Police held a girl of 14 on suspicion of assault on an emergency worker. They held two boys, 13 and 15, on suspicion of public order offences. Videos shared online seem to show hundreds of children running through the food areas. More officers will be at the centre during the weekend, and police will try to identify those involved. The BBC also reports a dispersal order for Friday and Saturday.</description>
-    </item>
-    <item>
-      <title>Romania blames Russia for drone strikes on three merchant ships in the Black Sea</title>
-      <link>https://bullernews.com/s/drone-hit-ship-romania-leaving-captain-missing-198.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/drone-hit-ship-romania-leaving-captain-missing-198.html</guid>
-      <category>World</category>
-      <pubDate>Sat, 19 Dec 2026 21:44:18 +0000</pubDate>
-      <description>Drones hit three merchant ships in the Black Sea near Sulina, off Romania&#x27;s coast, on Friday. The captain of the Panama-flagged tanker Oris Sofi is missing after a fire on board. Romanian President Nicusor Dan said Russia was behind the attacks and that the drones came from Crimea. European Council President António Costa condemned the attacks, and Russia denies involvement. Several sources say at least 18 ships have been hit off Romania and Bulgaria since October. The sources differ on the times of the attacks and on whether all three ships were in Romanian waters.</description>
     </item>
   </channel>
 </rss>
