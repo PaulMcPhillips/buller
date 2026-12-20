@@ -58,7 +58,7 @@
   function outletColour(name) {
     let h = 0;
     for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) % 360;
-    return `hsl(${h} 32% 42%)`;
+    return `hsl(${h} 32% 34%)`;  // dark enough for white initials (contrast 4.5:1 or more)
   }
   function initials(name) {
     const w = String(name).replace(/[()]/g, "").split(/\s+/).filter(x => x && !/^(the|of|news)$/i.test(x));
@@ -67,7 +67,8 @@
   function badges(outlets, max) {
     const shown = outlets.slice(0, max);
     const more = outlets.length - shown.length;
-    return `<span class="badges">${shown.map(o =>
+    const label = "Outlets: " + shown.join(", ") + (more > 0 ? ` and ${more} more` : "");
+    return `<span class="badges" role="img" aria-label="${esc(label)}">${shown.map(o =>
       `<span class="badge-o" style="background:${outletColour(o)}" title="${esc(o)}">${esc(initials(o))}</span>`).join("")}${
       more > 0 ? `<span class="badge-o badge-more" title="${more} more">+${more}</span>` : ""}</span>`;
   }
@@ -127,7 +128,7 @@
       const [first, ...rest] = list;
       body = card(first, true) + (rest.length ? `<div class="section-h">More stories</div><div class="grid">${rest.map(s => card(s)).join("")}</div>` : "");
     }
-    app.innerHTML = `<div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div><div class="section-h">Latest</div>${body}
+    app.innerHTML = `<h1 class="sr-only">Latest stories</h1><div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div><div class="section-h">Latest</div>${body}
       <a class="card uf-teaser" href="#/unfiltered"><strong>Unfiltered</strong>
         <span>Every other headline from the last day and a half, not yet analysed by Buller. Read with care →</span></a>`;
     app.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { filter = b.dataset.cat; renderList(); }));
@@ -327,7 +328,7 @@
     // In-page links use a click handler, because the # part of the URL is the router's.
     app.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", e => {
       e.preventDefault();
-      document.getElementById(a.dataset.jump).scrollIntoView({ behavior: "smooth" });
+      document.getElementById(a.dataset.jump).scrollIntoView({ behavior: REDUCE_MOTION.matches ? "auto" : "smooth" });
     }));
   }
 
@@ -375,6 +376,7 @@
       `<button class="tab" data-cat="${k}" aria-pressed="${ufFilter === k}">${k !== "all" ? `<span class="dot ${k}"></span>` : ""}${v}
         <span class="muted">${counts(k)}</span></button>`).join("");
     app.innerHTML = `
+      <h1 class="sr-only">Unfiltered headlines</h1>
       <div class="uf-warning card" role="note">
         <strong>Unfiltered: not analysed.</strong>
         These are headlines from the last ${UNF.windowHours} hours, as the outlets published them. Buller has not compared, checked or scored them.
@@ -519,10 +521,16 @@
 
   // ---------- router ----------
 
+  const REDUCE_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let firstRoute = true;
+
   async function route() {
     const parts = location.hash.replace(/^#\/?/, "").split("/");
     const navKey = ["method", "unfiltered", "conjectures"].includes(parts[0]) ? parts[0] : "home";
-    document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === navKey));
+    document.querySelectorAll("[data-nav]").forEach(a => {
+      a.classList.toggle("on", a.dataset.nav === navKey);
+      if (a.dataset.nav === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
     try {
       if (parts[0] === "method") { await renderMethod(); }
       else if (parts[0] === "conjectures") { await renderConjectures(); }
@@ -539,7 +547,19 @@
     }
     if (INDEX) document.getElementById("generated").textContent = "Last update: " + new Date(INDEX.generated).toLocaleString("en-GB");
     window.scrollTo(0, 0);
+    // After a page change, move keyboard and screen-reader focus to the new page and say its name once.
+    // Not on the first load: then the browser reads the page as normal.
+    if (!firstRoute) {
+      app.focus({ preventScroll: true });
+      const say = document.getElementById("announce");
+      say.textContent = "";
+      setTimeout(() => { say.textContent = document.title; }, 50);
+    }
+    firstRoute = false;
   }
+
+  // "Skip to content": go to the main area without changing the #/ address (the router uses it).
+  document.querySelector(".skip-link").addEventListener("click", e => { e.preventDefault(); app.focus(); });
 
   window.addEventListener("hashchange", route);
   route();

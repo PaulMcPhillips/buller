@@ -9,7 +9,7 @@
   --paper: #ffffff;
   --ink: #1b1d22;
   --ink-2: #464a52;
-  --muted: #6f737b;
+  --muted: #65696f;
   --line: #e4e2db;
   --line-2: #efede7;
   --navy: #14213d;
@@ -22,15 +22,16 @@
   --tone-1: #c9a46a;    /* mild */
   --tone-2: #c7772e;    /* marked */
   --tone-3: #9c4f12;    /* strong */
+  --warn-text: #8f4a10; /* text on light backgrounds: contrast 6:1 */
   --cat-science: #1f7a8c;
   --cat-politics: #5a4fa6;
   --cat-uk: #a03c5e;
   --cat-scotland: #4a6274;
-  --cat-technology: #b4691f;
+  --cat-technology: #9a5a16;
   --cat-economy: #3f7a3a;
   --cat-health: #b0413e;
   --cat-crime: #5e5a52;
-  --cat-cybercrime: #2f7d6d;
+  --cat-cybercrime: #2a7264;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(20, 33, 61, .06), 0 4px 16px rgba(20, 33, 61, .06);
   --serif: "Iowan Old Style", "Charter", "Georgia", "Cambria", serif;
@@ -56,6 +57,7 @@
     --tone-1: #a88a57;
     --tone-2: #d58a44;
     --tone-3: #f0a868;
+    --warn-text: #e0a05c;
     --cat-science: #4fb3c4;
     --cat-politics: #9d94e0;
     --cat-uk: #e07a9b;
@@ -154,7 +156,7 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .story-head h1 { font: 700 clamp(1.7rem, 3.6vw, 2.5rem)/1.18 var(--serif); margin: 8px 0 10px; max-width: 30ch; }
 .meta { color: var(--muted); font-size: .9rem; }
 .pill { display: inline-block; font-size: .72rem; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); vertical-align: middle; margin-right: 6px; background: var(--paper); }
-.pill.warn { border-color: var(--tone-2); color: var(--tone-2); }
+.pill.warn { border-color: var(--tone-2); color: var(--warn-text); }
 .stats { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 20px 0 6px; }
 .stats .card { padding: 16px 18px; }
 
@@ -247,7 +249,11 @@ a { color: var(--accent); text-underline-offset: 2px; }
   .top-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
   .top-nav a { margin-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .story-card { transition: none; } }
+/* People who ask their device for less motion get no movement: no transitions, animations or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .story-card:hover { transform: none; }
+}
 
 /* fact-checks (Snopes). Neutral colours: the rating is Snopes's word, shown as text, not as a colour verdict. */
 .fc-pill { align-self: flex-start; border-color: var(--ink-2); color: var(--ink); font-weight: 600; }
@@ -319,3 +325,14 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .static-story h2 { font-size: 1.1rem; margin: 26px 0 8px; }
 .static-story li { margin: 6px 0; }
 .static-cta { display: inline-block; margin-top: 14px; padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--paper); text-decoration: none; }
+
+/* ---------- accessibility ---------- */
+/* Text that only screen readers hear. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* "Skip to content": hidden until a keyboard user tabs to it. */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--paper); color: var(--ink); font: 600 1rem var(--sans); text-decoration: none; box-shadow: var(--shadow); }
+.skip-link:focus { top: 12px; }
+/* A clear focus outline for keyboard users, on light and dark backgrounds. */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.masthead :focus-visible { outline-color: #f0a868; }
+#app:focus { outline: none; }  /* the main area gets focus after a page change; no outline round the whole page */
