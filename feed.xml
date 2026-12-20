@@ -6,7 +6,39 @@
     <atom:link href="https://bullernews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>One story, many sources: what most sources agree on, where they differ, and a link to every original.</description>
     <language>en-gb</language>
-    <lastBuildDate>Sun, 20 Dec 2026 11:47:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 11:53:53 +0000</lastBuildDate>
+    <item>
+      <title>Nottingham shoplifter who sprayed flames at shop workers jailed for eight years</title>
+      <link>https://bullernews.com/s/shoplifter-jailed-using-homemade-flame-thrower-supermarket-staff-254.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/shoplifter-jailed-using-homemade-flame-thrower-supermarket-staff-254.html</guid>
+      <category>Crime</category>
+      <pubDate>Sun, 20 Dec 2026 11:53:42 +0000</pubDate>
+      <description>A court jailed James Bexton, 47, for eight years for attacks on two shop workers in Nottingham. Bexton used a lighter and an aerosol can to spray flames at staff who challenged him over theft. The first attack was at a Co-op in Carrington on 16 June, and the second was at a Tesco Express in South Parade on 4 July. CCTV recorded both attacks, and police said only luck prevented worse injuries. He pleaded guilty to robbery and assault, and to two weapons charges. The Independent gives more detail about the injuries, and The Guardian adds figures about retail crime.</description>
+    </item>
+    <item>
+      <title>Column: UN leadership deadlock and divided G20 show strain on post-war order</title>
+      <link>https://bullernews.com/s/post-war-order-crumbling-world-peace-line-256.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/post-war-order-crumbling-world-peace-line-256.html</guid>
+      <category>Scotland</category>
+      <pubDate>Sun, 20 Dec 2026 11:53:42 +0000</pubDate>
+      <description>The Herald and The National publish the same analysis by foreign editor David Pratt. It says the UN Security Council ended its 11th straw poll with no nominee to follow António Guterres, whose term ends on 31 December. Rebeca Grynspan of Costa Rica got 10 encouraging votes but faced two vetoes from permanent members, which the column links to the US and Russia. The column says the G20 summit in Miami put the focus on tariff deals between pairs of countries, left out South Africa and ignored the war in Ukraine. Critics accuse Grynspan&#x27;s main rival, the Emirati diplomat Lana Nusseibeh, of defending UAE policy on Sudan. The National&#x27;s version also gives her reply: she says she would follow the UN Charter and support UN expert findings.</description>
+    </item>
+    <item>
+      <title>Met Office forecasts icy, wet start to Christmas week in Scotland, then milder weather</title>
+      <link>https://bullernews.com/s/soggy-weekend-scotland-chance-snow-ahead-christma-249.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/soggy-weekend-scotland-chance-snow-ahead-christma-249.html</guid>
+      <category>Scotland</category>
+      <pubDate>Sun, 20 Dec 2026 11:52:26 +0000</pubDate>
+      <description>The Met Office expects more rain and wind across Scotland on Sunday and Monday. The Herald reports a yellow ice warning for much of Scotland and northern England from 5am to midday on Monday. Rain falling on frozen ground may cause icy patches, and some snow may settle for a short time on higher ground. The Met Office says journeys by road, bus and train may take longer, and people may be hurt in slips and falls. Forecasters expect a milder Christmas period after the wet start to the week. The outlets differ on snow at Christmas: The Independent quotes a forecaster who says the chance is low, and the Daily Record says it is still uncertain.</description>
+    </item>
+    <item>
+      <title>Attackers exploit two Acronis backup plugin flaws for cPanel and WHM</title>
+      <link>https://bullernews.com/s/hacker-exploit-acroni-backup-plugin-flaw-threatening-251.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/hacker-exploit-acroni-backup-plugin-flaw-threatening-251.html</guid>
+      <category>Cybercrime</category>
+      <pubDate>Sun, 20 Dec 2026 11:52:26 +0000</pubDate>
+      <description>Attackers have exploited two flaws in the Acronis Backup plugin for cPanel and WHM. The flaws, CVE-2026-152070 and CVE-2026-152079, both have a CVSS score of 8.8 and allow local privilege escalation. On Friday, the US agency CISA added both flaws to its Known Exploited Vulnerabilities catalog and set federal civilian agencies a deadline of 1 January 2027. Acronis fixed the flaws in version 1.9.3 HF5 and tells users of version 1.9.4 to go back to version 1.9.3. No details about the attacks or the attackers are public. SecurityWeek cites an Acronis warning about limited, targeted attacks; The Hacker News cites an advisory from the Canadian Centre for Cyber Security.</description>
+    </item>
     <item>
       <title>Scottish business group asks UK ministers to be candid on energy strain and approve Rosebank</title>
       <link>https://bullernews.com/s/government-accused-downplaying-energy-pressure-rosebank-row-241.html</link>
@@ -80,12 +112,12 @@
       <description>The Home Affairs department in Australia is dealing with a cyber incident that affects some non-core online services. As a precaution, it has taken some online forms and portals offline while it investigates. The department has not said which services are affected. The incident is the latest in a wave of cyber-attacks on Australian organisations. The Guardian and ABC News say more than 60 organisations have been hit in recent weeks, including retailers and government bodies. Ministers link the attacks to AI, and an expert quoted by ABC News says the source of this attack is not known.</description>
     </item>
     <item>
-      <title>JD Vance booed and heckled during speech at Turning Point USA&#x27;s AmericaFest</title>
+      <title>JD Vance faces boos and heckling during speech at Turning Point USA convention</title>
       <link>https://bullernews.com/s/vance-fight-jeer-boos-give-populist-speech-234.html</link>
       <guid isPermaLink="true">https://bullernews.com/s/vance-fight-jeer-boos-give-populist-speech-234.html</guid>
       <category>World</category>
       <pubDate>Sun, 20 Dec 2026 06:42:56 +0000</pubDate>
-      <description>US Vice-President JD Vance was booed and heckled on Saturday at Turning Point USA&#x27;s annual conference in Phoenix, Arizona. Protesters chanted against Vance and against war, and security staff removed several of them. Vance answered the hecklers directly and dared one of them to come on stage and speak. In his speech he gave a populist economic message and attacked illegal immigration and parts of corporate America. The event follows heavy Republican losses in November&#x27;s midterm elections, and many see Vance as a possible 2028 candidate. The Guardian and The i report that organisers played recorded applause and chants to cover the boos. The Guardian links the jeers to a call by Nick Fuentes and gives the speech as 42 minutes; other outlets say about 40.</description>
+      <description>US Vice-President JD Vance was booed and heckled during his speech at Turning Point USA&#x27;s annual convention on Saturday. Vance called the hecklers &quot;ankle biters&quot; and invited one of them on stage, then suggested the heckler was a coward when no one came. His supporters answered the boos with chants of &quot;USA&quot;, which RTÉ and The National say the event&#x27;s sound system made louder. In his speech, Vance gave a populist message, criticised corporate interests and called for a firm line against amnesty for illegal immigrants. The event follows heavy Republican losses in November&#x27;s midterm elections, and Vance may run for president in 2028, possibly against Marco Rubio. The National says some attendees blamed Nick Fuentes for the heckling, but RTÉ and The National say the opposition was wider than the group that was removed.</description>
     </item>
     <item>
       <title>Jordan to execute three men convicted over October church shooting</title>
@@ -96,20 +128,20 @@
       <description>Jordan says it will execute three men who were sentenced to death for an attack on a church in October. Gunmen opened fire during a funeral at a Greek Orthodox church in the village of Hamoud on 23 October, and nine people died. The men were convicted of terrorism and weapons offences, and of promoting the ideas of a terrorist group. Al Jazeera cites state media, which reported that a minister said the executions would happen on Saturday night. Al Jazeera adds that the men are two brothers and their brother-in-law, and that a court sentenced them in November. RTÉ adds that Jordan made airstrikes in southern Syria after the attack, and later admitted that they killed civilians.</description>
     </item>
     <item>
+      <title>Death toll rises in Bangladesh clashes involving Sheikh Hasina supporters</title>
+      <link>https://bullernews.com/s/die-bangladesh-clashe-ex-pm-hasina-supporter-police-232.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/die-bangladesh-clashe-ex-pm-hasina-supporter-police-232.html</guid>
+      <category>World</category>
+      <pubDate>Sun, 20 Dec 2026 06:42:55 +0000</pubDate>
+      <description>Security forces in Bangladesh clashed with supporters of the ousted prime minister Sheikh Hasina. The Times of India says the clashes happened in Madaripur and Gopalganj. France 24 says Bangladesh sent thousands of security personnel on Sunday, before Hasina&#x27;s possible return from exile. Hasina accused the security forces of killing supporters of her Awami League and compared the violence to the 1919 Jallianwala Bagh massacre. The government said that protesters carried weapons and bombs. The death toll differs: the South China Morning Post headline gives four, Al Jazeera gives five, the government gives eight and Hasina claims eleven.</description>
+    </item>
+    <item>
       <title>King&#x27;s Christmas broadcast recorded at Highgrove for the first time</title>
       <link>https://bullernews.com/s/king-deliver-christma-message-rarely-seen-royal-residence-228.html</link>
       <guid isPermaLink="true">https://bullernews.com/s/king-deliver-christma-message-rarely-seen-royal-residence-228.html</guid>
       <category>UK</category>
       <pubDate>Sun, 20 Dec 2026 06:42:55 +0000</pubDate>
       <description>King Charles III has recorded his Christmas message at his Highgrove home in Gloucestershire for the first time. The main filming took place in the entrance hall of the house, which is closed to the public. The broadcast will also show parts of the estate&#x27;s gardens. The King has used different venues for the message since he became King in 2022. The BBC lists the earlier venues and says Buckingham Palace released a new photograph from the recording. The Guardian and The Independent give the history of the house and quote the head of the King&#x27;s Foundation.</description>
-    </item>
-    <item>
-      <title>Deadly clashes between Bangladeshi security forces and Sheikh Hasina supporters</title>
-      <link>https://bullernews.com/s/die-bangladesh-clashe-ex-pm-hasina-supporter-police-232.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/die-bangladesh-clashe-ex-pm-hasina-supporter-police-232.html</guid>
-      <category>World</category>
-      <pubDate>Sun, 20 Dec 2026 06:42:55 +0000</pubDate>
-      <description>Security forces in Bangladesh clashed on Saturday with supporters of the ousted leader Sheikh Hasina. Al Jazeera reports that the forces killed five people and injured 61. The South China Morning Post says at least five people died and more than 60 were hurt, many reportedly by gunfire. It says the clashes were in Gopalganj and Madaripur, where protesters blocked highways to back Hasina&#x27;s plan to return from India. The South China Morning Post headline gives four deaths, but its article gives at least five.</description>
     </item>
     <item>
       <title>Tabby Stoecker and Mark Karmalita win the Strictly Come Dancing final</title>
@@ -374,38 +406,6 @@
       <category>World</category>
       <pubDate>Sat, 19 Dec 2026 15:42:53 +0000</pubDate>
       <description>US President Donald Trump met South Korean President Lee Jae Myung on Friday. Trump said he expects a meeting with North Korean leader Kim Jong-un some time next year. He said he did not know where that meeting would take place. Trump also said US troops could leave South Korea if the two countries cannot settle the trade deficit and military costs. The US has about 28,500 troops in South Korea. The Guardian adds that Congress has limited the power of the president to cut troop numbers. Euronews adds that Lee thanked Trump for his efforts for peace.</description>
-    </item>
-    <item>
-      <title>Two inmates escape from prison in Mons, Belgium</title>
-      <link>https://bullernews.com/s/men-use-bedsheet-escape-belgian-prison-168.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/men-use-bedsheet-escape-belgian-prison-168.html</guid>
-      <category>Crime</category>
-      <pubDate>Sat, 19 Dec 2026 15:42:53 +0000</pubDate>
-      <description>Two men escaped from a prison in Mons, Belgium. They cut through the bars of their shared cell. RTÉ says they then used bedsheets to climb over the outer wall. Police asked the public to help find the two men. A union representative said poor equipment makes it hard to watch everything.</description>
-    </item>
-    <item>
-      <title>Cambridge chancellor Lord Smith steps back from some duties after misconduct inquiry</title>
-      <link>https://bullernews.com/s/cambridge-chancellor-probed-seriou-misconduct-including-staff-student-171.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/cambridge-chancellor-probed-seriou-misconduct-including-staff-student-171.html</guid>
-      <category>UK</category>
-      <pubDate>Sat, 19 Dec 2026 15:42:53 +0000</pubDate>
-      <description>Lord Chris Smith, chancellor of the University of Cambridge, has stepped back from some duties for now. This follows an independent investigation into alleged serious misconduct during his time as master of Pembroke College. The complaints included inappropriate staff-student relationships. Smith denies misconduct, but says he regrets a consensual kiss with a mature student almost ten years ago. He says the university response is out of proportion and he is contesting the findings. The Guardian reports that, according to the Telegraph, the investigation found the kiss was not consensual.</description>
-    </item>
-    <item>
-      <title>Burnham announces extra police and new powers against anti-social behaviour</title>
-      <link>https://bullernews.com/s/burnham-outline-plan-major-anti-social-behaviour-crackdown-174.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/burnham-outline-plan-major-anti-social-behaviour-crackdown-174.html</guid>
-      <category>UK</category>
-      <pubDate>Sat, 19 Dec 2026 15:42:53 +0000</pubDate>
-      <description>Prime Minister Andy Burnham said extra police will go to areas with high anti-social behaviour. The Independent says a surge of police will start when crime reaches a level the government calls unacceptable. Offenders would then have to clean graffiti and fill potholes. The plan includes live facial recognition on public transport. The government says a pilot in Rochdale cut neighbourhood crime in the town centre by more than 30%.</description>
-    </item>
-    <item>
-      <title>EncroChat messages lead to jail term for man who planned gangland shootings</title>
-      <link>https://bullernews.com/s/man-conspired-carry-gangland-hits-jailed-four-155.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/man-conspired-carry-gangland-hits-jailed-four-155.html</guid>
-      <category>Crime</category>
-      <pubDate>Sat, 19 Dec 2026 14:06:43 +0000</pubDate>
-      <description>Scott Lawlor, 39, received a jail term of four and a half years for a plot to shoot two men for a crime group. He also used violence against a third man because of money the gang was owed. He made the plans on the encrypted service EncroChat in 2020. One target is understood to be Raymond Anderson Jr. No one was shot, the court heard. Lawlor already serves a five-year term for firearms offences. The BBC adds that the new term runs after his current one, and that police in France broke into EncroChat in summer 2020. The BBC also reports that Lawlor was one of nine men held in March in an operation against the Lyons crime group.</description>
     </item>
   </channel>
 </rss>
