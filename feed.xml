@@ -6,7 +6,55 @@
     <atom:link href="https://bullernews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>One story, many sources: what most sources agree on, where they differ, and a link to every original.</description>
     <language>en-gb</language>
-    <lastBuildDate>Sun, 20 Dec 2026 15:21:47 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 15:25:06 +0000</lastBuildDate>
+    <item>
+      <title>Meta adds &#x27;Interests&#x27; feature to share Muse AI chat summaries with Facebook and Instagram</title>
+      <link>https://bullernews.com/s/meta-use-muse-chat-facebook-instagram-ads-265.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/meta-use-muse-chat-facebook-instagram-ads-265.html</guid>
+      <category>Technology</category>
+      <pubDate>Sun, 20 Dec 2026 15:24:52 +0000</pubDate>
+      <description>Meta is adding a feature called Interests to its Muse AI agent. Interests passes a summary of what a user likes and wants to buy, taken from Muse chats, to Facebook and Instagram. All three sources say new users get the feature switched on unless they opt out, and that users can view, change and limit the shared data. Meta says it will not use the data for personalised ads before 31 March 2027, and that highly personal information is left out. MacRumors adds that Meta did not promise equal features or prices for users who do not share. The Hacker News also reports five fake Muse apps on Apple&#x27;s App Store that took over Facebook accounts. The sources differ on the launch: The Decoder says the roll-out reaches most regions within days, and MacRumors says Meta gave no date.</description>
+    </item>
+    <item>
+      <title>Glasgow council changes festive bin dates and asks households to recycle</title>
+      <link>https://bullernews.com/s/glasgow-household-urged-take-action-christma-bin-267.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/glasgow-household-urged-take-action-christma-bin-267.html</guid>
+      <category>Scotland</category>
+      <pubDate>Sun, 20 Dec 2026 15:24:52 +0000</pubDate>
+      <description>Glasgow City Council has changed its bin collection dates for Christmas and New Year. Both sources say collections that fall on the public holidays will move, and residents are asked to recycle. The Glasgow Times reports that the council will add workers and lorries to empty bins earlier. The Daily Record reports the council&#x27;s &#x27;scrunch test&#x27; to check if wrapping paper can be recycled. The Daily Record gives example dates, and says some blue bins due on 26 December will not be emptied until 23 January.</description>
+    </item>
+    <item>
+      <title>Deloitte confirms breach of US payroll records with staff financial data</title>
+      <link>https://bullernews.com/s/deloitte-disclose-data-breach-impacting-employee-payroll-264.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/deloitte-disclose-data-breach-impacting-employee-payroll-264.html</guid>
+      <category>Cybercrime</category>
+      <pubDate>Sun, 20 Dec 2026 15:24:06 +0000</pubDate>
+      <description>Deloitte has told staff in the US that an unauthorised third party got into internal payroll records. Both sources say the data can include Social Security numbers and bank account details. SC Media says the breach happened on 21 September 2026 and did not affect client data or systems. No one has claimed the attack, and Deloitte has not named an attacker, according to SC Media. The sources differ on the number of people affected: SC Media gives 389,450 from a Texas filing, and Help Net Security says the number was not disclosed.</description>
+    </item>
+    <item>
+      <title>DeepMind interpretability researcher Neel Nanda resigns and warns of an &#x27;AI Chernobyl&#x27;</title>
+      <link>https://bullernews.com/s/google-deepmind-safety-researcher-resign-warn-chernobyl-266.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/google-deepmind-safety-researcher-resign-warn-chernobyl-266.html</guid>
+      <category>Technology</category>
+      <pubDate>Sun, 20 Dec 2026 15:24:06 +0000</pubDate>
+      <description>Neel Nanda has resigned from Google DeepMind, where he worked on the interpretability team. In The Guardian, he warned that the AI industry could cause an &#x27;AI Chernobyl&#x27;, a big incident that turns the public and regulators against it. He said models are learning to reason without saying everything aloud, so it is becoming harder to catch bad behaviour. He will join METR, a group that evaluates the risks of AI models, and he wants AI development to slow down. He said he is not a whistleblower and not a doomer, and Gizmodo and The Next Web report that other safety staff have also left AI labs. The Next Web reports two different time estimates from Nanda for when chain of thought stops being reliable. Disclosure: Buller&#x27;s stories are written by Claude, which Anthropic makes. Anthropic is named in some of the sources.</description>
+    </item>
+    <item>
+      <title>New code for private car parks in Britain takes effect on 21 December</title>
+      <link>https://bullernews.com/s/blue-badge-holder-warned-major-parking-fine-268.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/blue-badge-holder-warned-major-parking-fine-268.html</guid>
+      <category>Scotland</category>
+      <pubDate>Sun, 20 Dec 2026 15:24:06 +0000</pubDate>
+      <description>A new code of practice for private car parks comes into force on Monday 21 December. Both sources quote Prime Minister Andy Burnham, who said some tickets leave people feeling ripped off. Under the code, some driver mistakes lead to a charge of £20 on appeal. The Independent says drivers get at least five minutes to decide whether to stay, and charges have a maximum of £100. The Glasgow Times focuses on Blue Badge holders and says operators must take account of the needs of disabled drivers.</description>
+    </item>
+    <item>
+      <title>Cromarty pub owners face enforcement action over uPVC windows on listed building</title>
+      <link>https://bullernews.com/s/cromarty-pub-owner-face-jail-term-fine-270.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/cromarty-pub-owner-face-jail-term-fine-270.html</guid>
+      <category>Scotland</category>
+      <pubDate>Sun, 20 Dec 2026 15:24:06 +0000</pubDate>
+      <description>The owners of the Fishertown Inn in Cromarty replaced its old wooden windows with uPVC ones without listed building consent. Highland Council issued an enforcement notice that gives them 90 days to remove the windows. Both sources say the owners could face a fine of up to £50,000 or a prison sentence. The owners say timber windows would cost £80,000 to £100,000, against £14,000 for uPVC. They will appeal to Scottish Ministers and have started a petition. The sources give slightly different numbers of windows: 18, or nearly 20.</description>
+    </item>
     <item>
       <title>Zelenskyy says Russian strikes on Zaporizhzhia killed four people and cut power</title>
       <link>https://bullernews.com/s/dead-injured-russia-unleashe-fresh-strike-across-257.html</link>
@@ -358,54 +406,6 @@
       <category>World</category>
       <pubDate>Sat, 19 Dec 2026 16:09:45 +0000</pubDate>
       <description>The Trump administration notified Congress of new arms sales to Israel, despite objections from senior Democrats. The State Department said it notified sales worth about $7.8 billion to Israel, the UAE, El Salvador and Georgia. Senator Jeanne Shaheen and Representative Gregory Meeks condemned the sales. The State Department said Congress was fully consulted. The news came before Trump meets new Israeli Prime Minister Gadi Eisenkot in Florida next week. The sources give different values for the Israel sales: about $6 billion or nearly $7 billion.</description>
-    </item>
-    <item>
-      <title>Rubio decision lets US start deporting Somali refugees without green cards</title>
-      <link>https://bullernews.com/s/rubio-clear-way-deport-somali-refugee-without-180.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/rubio-clear-way-deport-somali-refugee-without-180.html</guid>
-      <category>World</category>
-      <pubDate>Sat, 19 Dec 2026 16:09:45 +0000</pubDate>
-      <description>US Secretary of State Marco Rubio decided on Friday that Somali refugees without permanent residence can be deported. The decision lets the Department of Homeland Security start removal cases against them. The State Department said these refugees cause serious foreign policy problems and cited a terrorist threat from Somalia. The department said more than 150,000 Somalis came as refugees since 1991, and about 4,400 have no green card. It did not say how many people the decision affects. Channel 4 News says the refugees will be deported, while other sources say they may or could be deported.</description>
-    </item>
-    <item>
-      <title>Japan issues week-long megaquake advisory after strong quake off Hokkaido</title>
-      <link>https://bullernews.com/s/megaquake-advisory-japan-magnitude-7-tremor-hokkaido-175.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/megaquake-advisory-japan-magnitude-7-tremor-hokkaido-175.html</guid>
-      <category>World</category>
-      <pubDate>Sat, 19 Dec 2026 16:09:45 +0000</pubDate>
-      <description>A strong earthquake struck off the coast of Hokkaido in northern Japan on Friday night. The Japan Meteorological Agency then issued a megaquake advisory for Hokkaido and six other prefectures. Residents must take extra care for about one week. The agency said there was no tsunami danger. ABC News reports no immediate damage or injuries, and no problems at nuclear plants. The sources give different magnitudes: ABC News says 7.2, and the South China Morning Post says 7.4.</description>
-    </item>
-    <item>
-      <title>Hegseth speaks at Turning Point USA&#x27;s AmericaFest conference in Phoenix</title>
-      <link>https://bullernews.com/s/bible-babie-border-bullet-pete-hegseth-sums-176.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/bible-babie-border-bullet-pete-hegseth-sums-176.html</guid>
-      <category>World</category>
-      <pubDate>Sat, 19 Dec 2026 16:09:45 +0000</pubDate>
-      <description>US Defense Secretary Pete Hegseth gave a speech at Turning Point USA&#x27;s AmericaFest conference. The Guardian reports that he summed up his views as four words that start with B. He spoke about faith, large families, borders, guns, transgender rights and universities. Some Democrats responded with calls to impeach him. Al Jazeera describes the speech as campaign-style. The Guardian calls the speech bizarre and eccentric.</description>
-    </item>
-    <item>
-      <title>Pedestrian, 47, killed in Glasgow hit-and-run near Silverburn</title>
-      <link>https://bullernews.com/s/police-disappointed-truck-driver-wasn%27t-charged-fatal-183.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/police-disappointed-truck-driver-wasn%27t-charged-fatal-183.html</guid>
-      <category>Crime</category>
-      <pubDate>Sat, 19 Dec 2026 16:09:45 +0000</pubDate>
-      <description>A 47-year-old man died after a car hit him on Peat Road in Glasgow at about 7pm on Friday. He died at the scene, near the Silverburn shopping centre. The car did not stop. Police said it was a dark SUV, possibly an Audi Q8. It was last seen going towards the Pollok roundabout. Police Scotland asks witnesses and drivers with dashcam footage to contact them on 101. The sources name the area as Pollok or Priesthill.</description>
-    </item>
-    <item>
-      <title>California approves first US state ban on high-silica engineered stone</title>
-      <link>https://bullernews.com/s/california-passe-historic-ban-artificial-stone-product-186.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/california-passe-historic-ban-artificial-stone-product-186.html</guid>
-      <category>Health</category>
-      <pubDate>Sat, 19 Dec 2026 16:09:45 +0000</pubDate>
-      <description>California became the first US state to ban some artificial stone products used for kitchen countertops. The ban follows a rise in silicosis, an incurable lung disease, among countertop workers. The state safety board voted unanimously on Thursday to ban products with more than 1% crystalline silica. Reported cases rose from 52 through 2022 to 715, and 41 workers have died. The rule still needs approval from the state&#x27;s office of administrative law.</description>
-    </item>
-    <item>
-      <title>Chile court jails seven over 2024 wildfires that killed 138 people</title>
-      <link>https://bullernews.com/s/chile-firefighter-forestry-worker-get-long-jail-169.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/chile-firefighter-forestry-worker-get-long-jail-169.html</guid>
-      <category>Crime</category>
-      <pubDate>Sat, 19 Dec 2026 15:43:25 +0000</pubDate>
-      <description>A court in Chile gave long prison terms to seven former firefighters and forestry workers. They started the fires of February 2024 near Viña del Mar, and 138 people died. The court cleared two other defendants. Prosecutors asked for life sentences, but the court did not agree. Investigators said some of the group set fires to earn more overtime pay. The BBC gives the shortest term as 20 years, and Al Jazeera gives 21 years. The BBC says the verdict came on Friday, and Al Jazeera says the conviction came last month.</description>
     </item>
   </channel>
 </rss>
