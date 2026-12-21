@@ -6,7 +6,39 @@
     <atom:link href="https://bullernews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>One story, many sources: what most sources agree on, where they differ, and a link to every original.</description>
     <language>en-gb</language>
-    <lastBuildDate>Mon, 21 Dec 2026 06:44:23 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 09:44:26 +0000</lastBuildDate>
+    <item>
+      <title>Anthropic releases Rattle, a research language with proofs that reach compiled code</title>
+      <link>https://bullernews.com/s/anthropic-built-rattle-rust-inspired-language-formally-verifie-339.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/anthropic-built-rattle-rust-inspired-language-formally-verifie-339.html</guid>
+      <category>Technology</category>
+      <pubDate>Mon, 21 Dec 2026 09:44:08 +0000</pubDate>
+      <description>Anthropic has released Rattle, a programming language based on ideas from Rust, as a research preview on GitHub. Developers or AI models write specifications and proofs next to the code, and Rattle checks them. Anthropic says the proofs reach the compiled machine code, and that this matters when AI writes most software. Both sources say Rattle is not ready for production, and that its proofs assume the processor and Linux kernel have no bugs. Help Net Security adds details on the demos, a check of Lean&#x27;s Mathlib library, and limits such as no proofs about timing. Disclosure: Buller&#x27;s stories are written by Claude, which Anthropic makes.</description>
+    </item>
+    <item>
+      <title>Reports say the FDA let a trial of chlorine dioxide tumour injections go ahead</title>
+      <link>https://bullernews.com/s/fda-approve-clinical-trial-chinese-national-inject-342.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/fda-approve-clinical-trial-chinese-national-inject-342.html</guid>
+      <category>World</category>
+      <pubDate>Mon, 21 Dec 2026 09:44:08 +0000</pubDate>
+      <description>The Guardian reports that the US FDA has let a trial go ahead in which chlorine dioxide will be injected into advanced tumours. The trial belongs to Xuewu Liu, who is from China and describes himself as an inventor who works on his own. Both sources say Liu got an FDA letter last month that lets the study proceed, and both link the change to Health Secretary Robert F Kennedy Jr. The Guardian says scientists and regulators see chlorine dioxide as an unproven remedy that can cause severe harm. Liu told The Guardian that the FDA did better than he expected, and he disputed a Wired report about a patient. Gizmodo questions the approval: links to the study plan do not work, and HHS did not answer its request to confirm.</description>
+    </item>
+    <item>
+      <title>Ground equipment leak stops SpaceX Starship Flight 16 countdown</title>
+      <link>https://bullernews.com/s/spacex-launching-starship-megarocket%27-flight-dec-watch-338.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/spacex-launching-starship-megarocket%27-flight-dec-watch-338.html</guid>
+      <category>Science</category>
+      <pubDate>Mon, 21 Dec 2026 09:43:11 +0000</pubDate>
+      <description>SpaceX stopped the countdown for the 16th Starship test flight on Sunday at its Starbase site in Texas. The company says a leak in its ground-side propellant equipment caused the abort, about 20 minutes before launch. SpaceX plans a new attempt on Monday 21 December, with 22 December as a backup and then a pause until 4 January. On this flight SpaceX wants to catch both the Super Heavy booster and the Ship upper stage, for the first time on one launch. Elon Musk also named the weather, ships close to the flight path and launch pad problems. The South China Morning Post says the rocket was almost half fuelled when the leak stopped the countdown automatically.</description>
+    </item>
+    <item>
+      <title>Monroe County and Rochester sue Trump over the Lake Ontario name change</title>
+      <link>https://bullernews.com/s/local-york-government-sue-trump-lake-ontario-346.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/local-york-government-sue-trump-lake-ontario-346.html</guid>
+      <category>World</category>
+      <pubDate>Mon, 21 Dec 2026 09:43:11 +0000</pubDate>
+      <description>Monroe County and the city of Rochester in New York State filed a lawsuit on Friday against the Trump administration. They challenge Donald Trump&#x27;s August order to rename Lake Ontario as Lake America. They say the president did not have the authority and that the administration did not follow the legal process. The suit names Trump and Interior Secretary Doug Burgum, and asks the court to cancel the change. Both sources say the name comes from a Huron word for &#x27;lake of shining waters&#x27; and first appears in writing in 1641. Al Jazeera adds the councils&#x27; claims about tourism and sign costs; The Guardian adds a White House reply and a poll.</description>
+    </item>
     <item>
       <title>Car explosion west of Tehran kills two in what Iranian media call an assassination</title>
       <link>https://bullernews.com/s/explosion-near-tehran-kill-suspected-assassination-336.html</link>
@@ -24,12 +56,12 @@
       <description>Two teenagers in France face a terrorism investigation over an alleged plot. Both sources say the targets included the headquarters of the France Unbowed (LFI) party. The South China Morning Post cites Le Monde, which says the plans included sending poison to the party headquarters. The suspects are aged 17 and 18 and are in custody. Anti-terrorism prosecutors confirmed the case but did not name the targets. France 24 says the pair were charged, and the South China Morning Post says they were detained.</description>
     </item>
     <item>
-      <title>US Senate passes AI chip export controls after the Nvidia scandal</title>
+      <title>US Senate passes AI chip export controls after Nvidia chips reached China</title>
       <link>https://bullernews.com/s/senate-passe-chip-export-restriction-wake-nvidia-327.html</link>
       <guid isPermaLink="true">https://bullernews.com/s/senate-passe-chip-export-restriction-wake-nvidia-327.html</guid>
       <category>Technology</category>
       <pubDate>Mon, 21 Dec 2026 03:42:50 +0000</pubDate>
-      <description>The US Senate passed a package of chip export controls early on Sunday, with no objection. The package joins three measures: the MATCH Act, the Chip Security Act and the AI Overwatch Act. These measures were part of the annual defence bill, which failed to pass. The House of Representatives is expected to vote on Monday. If it passes the package, it goes to President Trump. The vote follows a scandal about restricted Nvidia chips that reached China. The Netherlands opposes the MATCH Act, because it would affect the Dutch firm ASML. Some sources call the package one bill, and others call it three bills.</description>
+      <description>The US Senate passed chip export control legislation early on Sunday. The House of Representatives is expected to vote on it on Monday. The vote follows a scandal about advanced Nvidia chips that reached China despite US limits. SecurityWeek, which carries an Associated Press report, says the package joins three bills: the Chip Security Act, the AI Overwatch Act and the MATCH Act. It adds that lawmakers first wanted the measures in the defence policy bill, and that senators criticised Commerce Secretary Howard Lutnick at a hearing on Thursday. The South China Morning Post says the bills risk retaliation from China and worry some US allies. Some sources call the legislation one bill, and others call it three bills.</description>
     </item>
     <item>
       <title>Chile orders Anglo American&#x27;s Los Bronces copper mine to halt after a spill</title>
@@ -221,7 +253,7 @@
       <guid isPermaLink="true">https://bullernews.com/s/prison-chief-extremely-concerned-unfortunate-record-broken-287.html</guid>
       <category>Scotland</category>
       <pubDate>Sun, 20 Dec 2026 15:30:14 +0000</pubDate>
-      <description>Scotland will have more people in prison on Christmas Day than in any earlier year, the Scottish Prison Service says. On Thursday the prison population was 8,505, against a capacity of 7,805. The record this year was 8,603, and numbers usually rise in early January. Prison service chief Linda Pollock said she was extremely concerned about the effect on prisoners and staff. The prison officers&#x27; union, the charity Families Outside, Labour and the Liberal Democrats also raised concerns. Justice Secretary Neil Gray said capacity has gone up and two new prisons are being built.</description>
+      <description>The Scottish Prison Service says more people will be in Scottish prisons on Christmas Day than in any earlier year. On Thursday the prison population was 8,505, and the prisons have places for 7,805. The highest figure this year was 8,603, and the service expects numbers to rise in early January. Chief executive Linda Pollock said she was extremely concerned about the effect on prisoners and staff. A prison officers&#x27; union, a charity for prisoners&#x27; families, Scottish Labour and the Scottish Liberal Democrats also raised concerns. Justice Secretary Neil Gray said capacity has grown and two new prisons are being built.</description>
     </item>
     <item>
       <title>Deadly shooting after Hezbollah&#x27;s largest rally in central Beirut</title>
@@ -374,38 +406,6 @@
       <category>Crime</category>
       <pubDate>Sun, 20 Dec 2026 11:53:42 +0000</pubDate>
       <description>A court jailed James Bexton, 47, for eight years for attacks on two shop workers in Nottingham. Bexton used a lighter and an aerosol can to spray flames at staff who challenged him over theft. The first attack was at a Co-op in Carrington on 16 June, and the second was at a Tesco Express in South Parade on 4 July. CCTV recorded both attacks, and police said only luck prevented worse injuries. He pleaded guilty to robbery and assault, and to two weapons charges. The Mirror and the Manchester Evening News give more detail of both attacks, and The Guardian adds figures about retail crime.</description>
-    </item>
-    <item>
-      <title>Column: UN leadership deadlock and divided G20 show strain on post-war order</title>
-      <link>https://bullernews.com/s/post-war-order-crumbling-world-peace-line-256.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/post-war-order-crumbling-world-peace-line-256.html</guid>
-      <category>Scotland</category>
-      <pubDate>Sun, 20 Dec 2026 11:53:42 +0000</pubDate>
-      <description>The Herald and The National publish the same analysis by foreign editor David Pratt. It says the UN Security Council ended its 11th straw poll with no nominee to follow António Guterres, whose term ends on 31 December. Rebeca Grynspan of Costa Rica got 10 encouraging votes but faced two vetoes from permanent members, which the column links to the US and Russia. The column says the G20 summit in Miami put the focus on tariff deals between pairs of countries, left out South Africa and ignored the war in Ukraine. Critics accuse Grynspan&#x27;s main rival, the Emirati diplomat Lana Nusseibeh, of defending UAE policy on Sudan. The National&#x27;s version also gives her reply: she says she would follow the UN Charter and support UN expert findings.</description>
-    </item>
-    <item>
-      <title>Ice warning for Scotland and northern England before a mild Christmas, Met Office says</title>
-      <link>https://bullernews.com/s/soggy-weekend-scotland-chance-snow-ahead-christma-249.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/soggy-weekend-scotland-chance-snow-ahead-christma-249.html</guid>
-      <category>Scotland</category>
-      <pubDate>Sun, 20 Dec 2026 11:52:26 +0000</pubDate>
-      <description>The Met Office has a yellow ice and snow warning for much of Scotland and parts of northern England from 5am to midday on Monday. After a cold night, rain that moves east may fall on frozen ground and make icy patches. Some snow may settle for a short time on hills, with 2 to 5cm possible above 300m in central and northern Scotland. People may be hurt in slips and falls on icy surfaces. Forecasters expect a mild Christmas, and The Guardian says it could reach 15C on Christmas Day. The Scottish Daily Express adds that the west coast of Scotland is outside the warning area. The outlets differ on a white Christmas: The Guardian says forecasters ruled it out, and Nation.Cymru quotes a forecaster who says the chance is low.</description>
-    </item>
-    <item>
-      <title>Attackers exploit two Acronis backup plugin flaws for cPanel and WHM</title>
-      <link>https://bullernews.com/s/hacker-exploit-acroni-backup-plugin-flaw-threatening-251.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/hacker-exploit-acroni-backup-plugin-flaw-threatening-251.html</guid>
-      <category>Cybercrime</category>
-      <pubDate>Sun, 20 Dec 2026 11:52:26 +0000</pubDate>
-      <description>Attackers have exploited two flaws in the Acronis Backup plugin for cPanel and WHM. The flaws, CVE-2026-152070 and CVE-2026-152079, both have a CVSS score of 8.8 and allow local privilege escalation. On Friday, the US agency CISA added both flaws to its Known Exploited Vulnerabilities catalog and set federal civilian agencies a deadline of 1 January 2027. Acronis fixed the flaws in version 1.9.3 HF5 and tells users of version 1.9.4 to go back to version 1.9.3. No details about the attacks or the attackers are public. SecurityWeek cites an Acronis warning about limited, targeted attacks; The Hacker News cites an advisory from the Canadian Centre for Cyber Security.</description>
-    </item>
-    <item>
-      <title>Scottish business group asks UK ministers to be candid on energy strain and approve Rosebank</title>
-      <link>https://bullernews.com/s/government-accused-downplaying-energy-pressure-rosebank-row-241.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/government-accused-downplaying-energy-pressure-rosebank-row-241.html</guid>
-      <category>Scotland</category>
-      <pubDate>Sun, 20 Dec 2026 09:41:59 +0000</pubDate>
-      <description>Scottish Chambers of Commerce (SCC) says the UK Government must not downplay pressure on the energy system this winter. The group says ministers have a &#x27;duty of candour&#x27; to taxpayers and businesses. It wants investment in the electricity network and a quick approval of the Rosebank oil and gas field. Over half of the firms in its latest survey said high energy costs are a top worry. Both reports refer to recent warnings from the grid operator, Neso, about spare power. The Herald adds the court history of Rosebank, opposition from Labour MPs and a reply from the UK Government. The Scotsman adds figures on gas imports and a reported Neso briefing on how hard the grid will be to run.</description>
     </item>
   </channel>
 </rss>
