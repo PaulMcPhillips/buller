@@ -6,7 +6,55 @@
     <atom:link href="https://bullernews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>One story, many sources: what most sources agree on, where they differ, and a link to every original.</description>
     <language>en-gb</language>
-    <lastBuildDate>Mon, 21 Dec 2026 09:44:26 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:46:04 +0000</lastBuildDate>
+    <item>
+      <title>Two Saudi diplomats reportedly left the UK after rape allegations in London</title>
+      <link>https://bullernews.com/s/saudi-diplomat-fled-rape-allegation-women-london-349.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/saudi-diplomat-fled-rape-allegation-women-london-349.html</guid>
+      <category>Crime</category>
+      <pubDate>Mon, 21 Dec 2026 12:45:42 +0000</pubDate>
+      <description>The Sun on Sunday reports that two Saudi diplomats went home after two women in London accused them of rape. The Metropolitan Police confirmed two separate reports from October, one in Hammersmith and one in Wandsworth. Police arrested a man in the first case and released him with no further action. They made no arrests in the second case. The Foreign Office said it told the Saudi government that diplomats in the UK must obey UK law. The Saudi embassy said it is committed to cooperation with UK authorities. The link to diplomats comes from the newspaper&#x27;s sources, and the headlines differ on whether the men &quot;left&quot; or &quot;fled&quot;.</description>
+    </item>
+    <item>
+      <title>Commission appeals for information on the 1971 death of Belfast publican Jack Lavery</title>
+      <link>https://bullernews.com/s/fresh-appeal-death-belfast-publican-killed-removed-350.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/fresh-appeal-death-belfast-publican-killed-removed-350.html</guid>
+      <category>Crime</category>
+      <pubDate>Mon, 21 Dec 2026 12:45:42 +0000</pubDate>
+      <description>Investigators have made a new appeal for information about the death of a Belfast publican in 1971. Jack Lavery died as he carried a bomb out of his own bar. The legacy body ICRIR, which looks into deaths from the Troubles era, is investigating the case. The commission made the appeal on the 55th anniversary of his death, and says some people may still have information. The Independent gives the details. The Belfast Telegraph item is a feed headline only.</description>
+    </item>
+    <item>
+      <title>Waitrose says its Christmas pudding sales are up by a third on last year</title>
+      <link>https://bullernews.com/s/christma-pudding-sale-third-last-driven-smaller-352.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/christma-pudding-sale-third-last-driven-smaller-352.html</guid>
+      <category>Economy</category>
+      <pubDate>Mon, 21 Dec 2026 12:45:42 +0000</pubDate>
+      <description>Waitrose says its sales of Christmas puddings are up by about a third on last year. Smaller 100g puddings are part of the growth. Searches for Christmas puddings on its website have also risen sharply. A Waitrose buyer says the traditional pudding is changing, not disappearing. The Independent adds regional sales figures and data on younger shoppers. The Guardian adds a Tesco poll, where cheesecake came close behind pudding as the favourite festive dessert.</description>
+    </item>
+    <item>
+      <title>Cloudflare chief expects two years of AI-driven cyber disruption, then a safer internet</title>
+      <link>https://bullernews.com/s/find-flaw-fix-internet-software-getting-much-354.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/find-flaw-fix-internet-software-getting-much-354.html</guid>
+      <category>Technology</category>
+      <pubDate>Mon, 21 Dec 2026 12:45:42 +0000</pubDate>
+      <description>Cloudflare chief executive Matthew Prince spoke about AI and cybersecurity on the CNBC programme Mad Money. He said AI is good at finding security flaws that already exist. He expects two years of disruption, with unprepared banks and other organisations at most risk. After that, he said, the internet will be much safer. Both sources say Cloudflare grew its network by 5% of the web in one quarter. SC Media&#x27;s brief is based on the TechRadar report. It adds a large Cloudflare deal with an AI company that it does not name.</description>
+    </item>
+    <item>
+      <title>Fake fixes on GitHub bug reports trick developers into installing malware</title>
+      <link>https://bullernews.com/s/fake-fixe-openai-codex-claude-code-github-353.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/fake-fixe-openai-codex-claude-code-github-353.html</guid>
+      <category>Cybercrime</category>
+      <pubDate>Mon, 21 Dec 2026 12:44:01 +0000</pubDate>
+      <description>Attackers reply to bug reports on GitHub with fake fixes that tell users to run a PowerShell command. The command downloads and runs malware that looks like a Microsoft utility. The targets include the OpenAI Codex and Anthropic Claude Code projects. A researcher found 50 such comments across 45 repositories. Both sources say that anyone who ran a command should treat the computer as compromised and change credentials from a clean device. BleepingComputer found the campaign, and SC Media&#x27;s brief is based on its report. Disclosure: Buller&#x27;s stories are written by Claude, which Anthropic makes. The sources name Claude Code.</description>
+    </item>
+    <item>
+      <title>Thousands rally in Melbourne against the plan to repeal Victoria&#x27;s First Nations treaty</title>
+      <link>https://bullernews.com/s/rally-promised-axing-treaty-victorian-parliament-return-347.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/rally-promised-axing-treaty-victorian-parliament-return-347.html</guid>
+      <category>World</category>
+      <pubDate>Mon, 21 Dec 2026 12:44:00 +0000</pubDate>
+      <description>Thousands of people rallied outside Victoria&#x27;s parliament in Melbourne to oppose the plan to repeal the state&#x27;s treaty with First Nations people. The rally took place on the first sitting day of the new Coalition government. Premier Jess Wilson pledged before the election to repeal the treaty and to replace it with a government department, First Nations Victoria. Gellung Warl, the body set up under the treaty, would be replaced, and Paul O&#x27;Neill will lead the new department. Olympian Cathy Freeman and former premier Steve Bracks were among the people there. The sources describe Paul O&#x27;Neill differently: ABC News and Al Jazeera say he is not Aboriginal, and The Guardian calls him an Indigenous community sector leader.</description>
+    </item>
     <item>
       <title>Anthropic releases Rattle, a research language with proofs that reach compiled code</title>
       <link>https://bullernews.com/s/anthropic-built-rattle-rust-inspired-language-formally-verifie-339.html</link>
@@ -56,12 +104,12 @@
       <description>Two teenagers in France face a terrorism investigation over an alleged plot. Both sources say the targets included the headquarters of the France Unbowed (LFI) party. The South China Morning Post cites Le Monde, which says the plans included sending poison to the party headquarters. The suspects are aged 17 and 18 and are in custody. Anti-terrorism prosecutors confirmed the case but did not name the targets. France 24 says the pair were charged, and the South China Morning Post says they were detained.</description>
     </item>
     <item>
-      <title>US Senate passes AI chip export controls after Nvidia chips reached China</title>
+      <title>US Senate passes AI chip export controls, and China threatens &#x27;measures&#x27;</title>
       <link>https://bullernews.com/s/senate-passe-chip-export-restriction-wake-nvidia-327.html</link>
       <guid isPermaLink="true">https://bullernews.com/s/senate-passe-chip-export-restriction-wake-nvidia-327.html</guid>
       <category>Technology</category>
       <pubDate>Mon, 21 Dec 2026 03:42:50 +0000</pubDate>
-      <description>The US Senate passed chip export control legislation early on Sunday. The House of Representatives is expected to vote on it on Monday. The vote follows a scandal about advanced Nvidia chips that reached China despite US limits. SecurityWeek, which carries an Associated Press report, says the package joins three bills: the Chip Security Act, the AI Overwatch Act and the MATCH Act. It adds that lawmakers first wanted the measures in the defence policy bill, and that senators criticised Commerce Secretary Howard Lutnick at a hearing on Thursday. The South China Morning Post says the bills risk retaliation from China and worry some US allies. Some sources call the legislation one bill, and others call it three bills.</description>
+      <description>The US Senate passed legislation early on Sunday to tighten controls on exports of advanced AI chips. The vote follows a scandal about advanced Nvidia chips that reached China despite US limits. The House of Representatives is expected to vote on it on Monday. The measures include chip tracking and limits on chip-making tools, and they have support from both parties. The BBC reports that China threatened firm measures in response and accused the US of abusing export controls. The South China Morning Post says the bills risk retaliation from China and worry some US allies. Sources differ on the form: some say three bills, some say one bill, and Tom&#x27;s Hardware says it takes parts of five acts.</description>
     </item>
     <item>
       <title>Chile orders Anglo American&#x27;s Los Bronces copper mine to halt after a spill</title>
@@ -120,6 +168,14 @@
       <description>Lenders are asking OpenAI for stricter terms on new loans, the Financial Times reports. They want shorter loans and full repayment when contracts end, because of doubts about OpenAI&#x27;s creditworthiness. An investor said OpenAI must either grow its revenue faster or sell computing capacity. Both sources compare OpenAI with Anthropic, which has already gone public. The Decoder adds details about loan length and chip financing, and Fortune adds figures on revenue and fundraising. Disclosure: Buller&#x27;s stories are written by Claude, which Anthropic makes. Both sources name Anthropic.</description>
     </item>
     <item>
+      <title>Timothée Chalamet ends Saturday Night Live with a call for AI guardrails</title>
+      <link>https://bullernews.com/s/don%27t-want-die-timothee-chalamet-warning-320.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/don%27t-want-die-timothee-chalamet-warning-320.html</guid>
+      <category>Scotland</category>
+      <pubDate>Mon, 21 Dec 2026 00:43:34 +0000</pubDate>
+      <description>Actor Timothée Chalamet ended his Saturday Night Live show with an appeal for limits on artificial intelligence. He said he is not an expert, but that experts say AI needs guardrails, and he used a swear word to say that people do not want to die. The sources say the remarks were not part of the script. The Next Web reports that leading Democrats, who will run Congress from January, soon said they agree. Chuck Schumer said his party will make AI limits a top priority. The sources describe the audience differently: TechCrunch says it seemed unsure, and The Next Web says the last line drew cheers. The National adds an expert who calls the AI doom view nonsense. Disclosure: Buller&#x27;s stories are written by Claude, which Anthropic makes. The sources name Anthropic and its chief executive.</description>
+    </item>
+    <item>
       <title>Reform UK&#x27;s Scottish communications director resigns after four months</title>
       <link>https://bullernews.com/s/reform-scotland%27-chief-spin-doctor-quit-month-314.html</link>
       <guid isPermaLink="true">https://bullernews.com/s/reform-scotland%27-chief-spin-doctor-quit-month-314.html</guid>
@@ -134,14 +190,6 @@
       <category>Scotland</category>
       <pubDate>Mon, 21 Dec 2026 00:43:34 +0000</pubDate>
       <description>Fire crews went to a fire at the McDonald&#x27;s restaurant on High Street in Inverness on Sunday. Two fire appliances attended the fire. The Scottish Fire and Rescue Service says it got reports of a small fire in the building at 10.04am. The Daily Record says the fire started in a cupboard and that the restaurant had not reopened. The Daily Record says crews left at 10.23pm, which is more than 12 hours after the call.</description>
-    </item>
-    <item>
-      <title>Timothée Chalamet ends Saturday Night Live with a call for AI guardrails</title>
-      <link>https://bullernews.com/s/don%27t-want-die-timothee-chalamet-warning-320.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/don%27t-want-die-timothee-chalamet-warning-320.html</guid>
-      <category>Scotland</category>
-      <pubDate>Mon, 21 Dec 2026 00:43:34 +0000</pubDate>
-      <description>Actor Timothée Chalamet ended his Saturday Night Live show with an appeal for limits on artificial intelligence. He said he is not an expert, but that experts say AI needs guardrails. He used a swear word to say that people do not want to die. Both sources say the remarks were not part of the script. TechCrunch says the audience seemed unsure how to react, and The National adds an expert who calls the AI doom view nonsense. Disclosure: Buller&#x27;s stories are written by Claude, which Anthropic makes. Both sources name Anthropic.</description>
     </item>
     <item>
       <title>Prince and Princess of Wales release six family photos for Christmas</title>
@@ -296,12 +344,12 @@
       <description>Welsh Labour deputy leader Carolyn Harris says devolving policing and the Crown Estate was never formal party policy. This contradicts leader Ken Skates, who said in November that the party still wants these powers. Harris called former First Minister Mark Drakeford and Mick Antoniw tone deaf. She told former ministers who criticise Prime Minister Andy Burnham to have some respect. She spoke on the Wales and Westminster podcast. Nation.Cymru adds that Welsh Labour backed a Senedd motion on devolving these powers on 1 December.</description>
     </item>
     <item>
-      <title>No 10 condemns briefings against the King in the row over the Lords plan</title>
+      <title>Ministers condemn anonymous briefings against the King in the row over the Lords plan</title>
       <link>https://bullernews.com/s/burnham-locked-dispute-king-abolishing-house-lord-274.html</link>
       <guid isPermaLink="true">https://bullernews.com/s/burnham-locked-dispute-king-abolishing-house-lord-274.html</guid>
       <category>UK</category>
       <pubDate>Sun, 20 Dec 2026 15:27:31 +0000</pubDate>
-      <description>Buckingham Palace raised questions about Prime Minister Andy Burnham&#x27;s plan to replace the House of Lords. Burnham wants a senate of the nations and regions in place of the Lords. Downing Street said that unauthorised briefings against King Charles must stop at once. The Guardian reports that No 10 is trying to find the source of a briefing against the King. Former peer David Puttnam told RTÉ the plan could become a constitutional crisis. Opinion pieces differ: Scottish Labour leader Michael Marra supports the plan in the Daily Record, and The Scotsman says the public should be able to question it. Headlines differ: Nation.Cymru says Burnham is in a dispute with the King, and the Times of India says he backs the King.</description>
+      <description>Buckingham Palace raised questions about Prime Minister Andy Burnham&#x27;s plan to abolish the House of Lords and set up a new senate in its place. An unnamed government figure then criticised the King in The Times, and Downing Street said such briefings must stop at once. Housing Secretary Angela Rayner told the BBC the briefings were completely unacceptable and that an investigation is under way. A senior Palace aide thanked the Prime Minister for his strong support, and Rayner said she hopes the government has not fallen out with the King. The Conservatives and Reform UK criticised the briefings, and the Greens and the anti-monarchy group Republic criticised the Palace. Former peer David Puttnam told RTÉ the plan could become a constitutional crisis. Headlines differ: Nation.Cymru says Burnham is in a dispute with the King, and the Times of India says he backs the King.</description>
     </item>
     <item>
       <title>Lisa Nandy&#x27;s one-day business class trip to the World Cup cost about £25,000</title>
@@ -358,54 +406,6 @@
       <category>Technology</category>
       <pubDate>Sun, 20 Dec 2026 15:24:06 +0000</pubDate>
       <description>Neel Nanda has resigned from Google DeepMind, where he worked on the interpretability team. In The Guardian, he warned that the AI industry could cause an &#x27;AI Chernobyl&#x27;, a big incident that turns the public and regulators against it. He said models are learning to reason without saying everything aloud, so it is becoming harder to catch bad behaviour. He will join METR, a group that evaluates the risks of AI models, and he wants AI development to slow down. He said he is not a whistleblower and not a doomer, and Gizmodo and The Next Web report that other safety staff have also left AI labs. The Next Web reports two different time estimates from Nanda for when chain of thought stops being reliable. Disclosure: Buller&#x27;s stories are written by Claude, which Anthropic makes. Anthropic is named in some of the sources.</description>
-    </item>
-    <item>
-      <title>Cromarty pub owners face enforcement action over uPVC windows on listed building</title>
-      <link>https://bullernews.com/s/cromarty-pub-owner-face-jail-term-fine-270.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/cromarty-pub-owner-face-jail-term-fine-270.html</guid>
-      <category>Scotland</category>
-      <pubDate>Sun, 20 Dec 2026 15:24:06 +0000</pubDate>
-      <description>The owners of the Fishertown Inn in Cromarty replaced its old wooden windows with uPVC ones without listed building consent. Highland Council issued an enforcement notice that gives them 90 days to remove the windows. Both sources say the owners could face a fine of up to £50,000 or a prison sentence. The owners say timber windows would cost £80,000 to £100,000, against £14,000 for uPVC. They will appeal to Scottish Ministers and have started a petition. The sources give slightly different numbers of windows: 18, or nearly 20.</description>
-    </item>
-    <item>
-      <title>Zelenskyy says Russian strikes on Zaporizhzhia killed four people and cut power</title>
-      <link>https://bullernews.com/s/dead-injured-russia-unleashe-fresh-strike-across-257.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/dead-injured-russia-unleashe-fresh-strike-across-257.html</guid>
-      <category>World</category>
-      <pubDate>Sun, 20 Dec 2026 12:43:05 +0000</pubDate>
-      <description>Ukrainian President Volodymyr Zelenskyy says Russian strikes killed four people in Zaporizhzhia in one day. He says 65 people were wounded, two of them children. Politico Europe reports that the strikes damaged a substation and cut power to more than 40,000 families. Zelenskyy says Russia hit seven Ukrainian regions in the past week with drones, bombs and missiles. Politico adds that Russia accused Ukraine of a new attack on the Kerch Bridge, and Ukraine did not comment. The Times of India headline links the deaths to strikes across seven regions. Politico places the deaths in Zaporizhzhia and the seven regions in a full week.</description>
-    </item>
-    <item>
-      <title>Report found seven bird-linked fungal infections in patients at Glasgow&#x27;s QEUH</title>
-      <link>https://bullernews.com/s/hospital-infection-linked-bird-dropping-since-inquiry-259.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/hospital-infection-linked-bird-dropping-since-inquiry-259.html</guid>
-      <category>Scotland</category>
-      <pubDate>Sun, 20 Dec 2026 12:42:29 +0000</pubDate>
-      <description>A report by Arhai Scotland looked at seven cryptococcus infections in patients at the Queen Elizabeth University Hospital in Glasgow since 2020. The infection is linked to bird droppings, and all seven patients had weak immune systems. The Scottish Government received the report in July 2025, but did not publish it. The Scottish Hospitals Inquiry released it on Friday. The health board and the Scottish Government say all actions are complete and that the report was not withheld. Conservative health spokesman Miles Briggs called it a cover-up. The BBC says the board did not fully investigate the cases. The Scotsman headline says the report was kept secret.</description>
-    </item>
-    <item>
-      <title>Released NHS Grampian papers show watchdog challenge to ministers and surgery decision</title>
-      <link>https://bullernews.com/s/euan-mccolm-nhs-grampian-scandal-ruthlessly-exposed-260.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/euan-mccolm-nhs-grampian-scandal-ruthlessly-exposed-260.html</guid>
-      <category>Scotland</category>
-      <pubDate>Sun, 20 Dec 2026 12:42:29 +0000</pubDate>
-      <description>The Scottish Government published about 1,300 pages of NHS Grampian papers on Friday evening, after Holyrood closed for Christmas. The scandal began last month, when surgeon Dr Mohammad Habib revealed a 2022 report of 19 avoidable deaths in liver and pancreatic surgery at Aberdeen Royal Infirmary. Scottish Labour criticised the timing of the release, and a KC-led review, parliamentary inquiries and a police investigation are under way. The Daily Record reports emails in which the health watchdog asked ministers to correct their account of how they handled the whistleblower&#x27;s concerns. The Press and Journal reports that a former medical director at first argued against an immediate stop to the surgery in January 2026. The Herald reports a claim that former health secretary Shona Robison hid in a toilet in 2015 to avoid a doctor with safety concerns. The Scotsman piece is an opinion column, and its headline criticises First Minister John Swinney.</description>
-    </item>
-    <item>
-      <title>Thai police find 122 migrants from Bangladesh and Myanmar on an uninhabited island</title>
-      <link>https://bullernews.com/s/migrant-myanmar-bangladesh-found-uninhabited-thai-island-258.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/migrant-myanmar-bangladesh-found-uninhabited-thai-island-258.html</guid>
-      <category>Crime</category>
-      <pubDate>Sun, 20 Dec 2026 12:42:29 +0000</pubDate>
-      <description>Thai police found more than 120 migrants from Bangladesh and Myanmar, some of them Rohingya, on an uninhabited island off Krabi. The discovery led to a human trafficking investigation. Police found 42 people on Saturday and 80 more on Sunday, on the island of Koh Kam. The search began after two Bangladeshi men escaped from a camp on another island, Koh Tao Than. The men said traffickers held more than 170 people at that camp for ransom, but no one has been charged. Euronews adds that police found firearms and food at the empty camp and plan to search other islands.</description>
-    </item>
-    <item>
-      <title>Nottingham shoplifter who sprayed flames at shop workers jailed for eight years</title>
-      <link>https://bullernews.com/s/shoplifter-jailed-using-homemade-flame-thrower-supermarket-staff-254.html</link>
-      <guid isPermaLink="true">https://bullernews.com/s/shoplifter-jailed-using-homemade-flame-thrower-supermarket-staff-254.html</guid>
-      <category>Crime</category>
-      <pubDate>Sun, 20 Dec 2026 11:53:42 +0000</pubDate>
-      <description>A court jailed James Bexton, 47, for eight years for attacks on two shop workers in Nottingham. Bexton used a lighter and an aerosol can to spray flames at staff who challenged him over theft. The first attack was at a Co-op in Carrington on 16 June, and the second was at a Tesco Express in South Parade on 4 July. CCTV recorded both attacks, and police said only luck prevented worse injuries. He pleaded guilty to robbery and assault, and to two weapons charges. The Mirror and the Manchester Evening News give more detail of both attacks, and The Guardian adds figures about retail crime.</description>
     </item>
   </channel>
 </rss>
