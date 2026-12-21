@@ -128,7 +128,10 @@
       const [first, ...rest] = list;
       body = card(first, true) + (rest.length ? `<div class="section-h">More stories</div><div class="grid">${rest.map(s => card(s)).join("")}</div>` : "");
     }
-    app.innerHTML = `<h1 class="sr-only">Latest stories</h1><div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div><div class="section-h">Latest</div>${body}
+    // The RSS link follows the chosen section: all stories, or that section's own feed.
+    const rss = filter === "all" ? `<a class="rss-link" href="feed.xml">RSS feed of all stories</a>`
+      : `<a class="rss-link" href="feeds/${esc(filter)}.xml">RSS feed of ${esc(CATS[filter])} stories</a>`;
+    app.innerHTML = `<h1 class="sr-only">Latest stories</h1><div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div><div class="section-row"><div class="section-h">Latest</div>${rss}</div>${body}
       <a class="card uf-teaser" href="#/unfiltered"><strong>Unfiltered</strong>
         <span>Every other headline from the last day and a half, not yet analysed by Buller. Read with care →</span></a>`;
     app.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { filter = b.dataset.cat; renderList(); }));

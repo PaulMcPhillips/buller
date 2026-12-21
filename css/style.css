@@ -88,6 +88,13 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .logo circle:last-child { stroke: #e0a05c; }
 .top-nav a { color: #d6dcea; text-decoration: none; margin-left: 20px; font-size: .95rem; }
 .top-nav a.on, .top-nav a:hover { color: #fff; }
+/* RSS button in the masthead, and the RSS link above the story list. Orange is the usual feed colour. */
+.top-nav a.rss-btn { display: inline-flex; align-items: center; gap: 6px; background: #a85a16; color: #fff; padding: 4px 11px; border-radius: 99px; font-weight: 600; }
+.top-nav a.rss-btn:hover, .top-nav a.rss-btn:focus-visible { background: #8f4c12; color: #fff; }
+.rss-btn svg { width: 14px; height: 14px; fill: currentColor; }
+.section-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.rss-link { font-size: .85rem; }
+.static-story code { overflow-wrap: anywhere; font-size: .85rem; color: var(--muted); }
 .tagline { color: #b9c3d8; font: italic 1.02rem/1.4 var(--serif); margin-top: 10px; }
 
 /* ---------- category tabs ---------- */
