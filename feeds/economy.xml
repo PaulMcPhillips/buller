@@ -6,7 +6,7 @@
     <atom:link href="https://bullernews.com/feeds/economy.xml" rel="self" type="application/rss+xml"/>
     <description>Economy stories from Buller. One story, many sources: what most sources agree on, where they differ, and a link to every original.</description>
     <language>en-gb</language>
-    <lastBuildDate>Mon, 21 Dec 2026 21:44:34 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:44:18 +0000</lastBuildDate>
     <ttl>60</ttl>
     <image>
       <url>https://bullernews.com/img/logo-144.png</url>
@@ -15,6 +15,18 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>Indian rupee gains 14 paise to 92.24 against the US dollar in early trade</title>
+      <link>https://bullernews.com/s/rupee-rise-paise-dollar-384.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/rupee-rise-paise-dollar-384.html</guid>
+      <category domain="https://bullernews.com/feeds/economy.xml">Economy</category>
+      <pubDate>Tue, 22 Dec 2026 00:43:51 +0000</pubDate>
+      <description>On Monday morning, the Indian rupee was up 14 paise at 92.24 to the US dollar. Both sources say foreign investor inflows helped the rupee. Traders see risks from higher oil prices, a stronger dollar, Fed rate expectations and high US Treasury yields. India&#x27;s foreign currency reserves went up for the first time in five weeks, to $702.042 billion, in the week to 11 December. The Hindu adds that the Sensex and Nifty fell in early trade.</description>
+      <content:encoded>&lt;h3&gt;What the sources say&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;On Monday morning, the Indian rupee was up 14 paise at 92.24 to the US dollar.&lt;/li&gt;&lt;li&gt;Both sources say foreign investor inflows helped the rupee.&lt;/li&gt;&lt;li&gt;Traders see risks from higher oil prices, a stronger dollar, Fed rate expectations and high US Treasury yields.&lt;/li&gt;&lt;li&gt;India&amp;#x27;s foreign currency reserves went up for the first time in five weeks, to $702.042 billion, in the week to 11 December.&lt;/li&gt;&lt;li&gt;The Hindu adds that the Sensex and Nifty fell in early trade.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claims, and who reports them&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;In early deals on Monday, the rupee was at 92.24 to the dollar, a rise of 14 paise. &lt;em&gt;(2 of 2 sources: The Hindu, Times of India)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Foreign investor inflows supported the rupee. &lt;em&gt;(2 of 2 sources: The Hindu, Times of India)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Traders cited risks from higher crude prices, a stronger dollar, Fed rate expectations and high Treasury yields. &lt;em&gt;(2 of 2 sources: The Hindu, Times of India)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;On Friday, foreign institutional investors were net buyers of Indian shares, for a value of ₹4,126.17 crore. &lt;em&gt;(2 of 2 sources: The Hindu, Times of India)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Reserves were $702.042 billion in the week to 11 December, a rise of $3.454 billion that ended four weeks of falls. &lt;em&gt;(2 of 2 sources: The Hindu, Times of India)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Indian shares fell in early trade, and the Sensex was down 326.57 points at 83,304.97. &lt;em&gt;(2 of 2 sources: The Hindu, Times of India)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;At the interbank market, the opening rate was 92.32. &lt;em&gt;(1 of 2 sources: The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;The dollar index stood at 106.30, and Brent crude rose 0.58% to $90.54 a barrel. &lt;em&gt;(1 of 2 sources: The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Sources&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://www.thehindu.com/business/markets/rupee-rises-14-paise-to-9224-against-us-dollar/article71840074.ece&quot;&gt;The Hindu&lt;/a&gt;: Rupee rises 14 paise to 92.24 against U.S. dollar&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://timesofindia.indiatimes.com/business/india-business/rupee-gains-14-paise-against-us-dollar-but-crude-oil-surge-and-fed-outlook-pose-risks/articleshow/136910613.cms&quot;&gt;Times of India&lt;/a&gt;: Rupee gains 14 paise against US dollar, but crude oil surge and Fed outlook pose risks&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href=&quot;https://bullernews.com/#/story/rupee-rise-paise-dollar-384&quot;&gt;See the full comparison on Buller&lt;/a&gt;: every claim, who reports it, and the language each outlet uses.&lt;/p&gt;&lt;p&gt;&lt;em&gt;Written by Claude, made by Anthropic, from the sources above. We count sources. We do not rate outlets.&lt;/em&gt;&lt;/p&gt;</content:encoded>
+      <media:content url="https://bullernews.com/img/share.png" type="image/png" medium="image" width="1200" height="630"/>
+      <media:thumbnail url="https://bullernews.com/img/share.png" width="1200" height="630"/>
+      <enclosure url="https://bullernews.com/img/share.png" length="36047" type="image/png"/>
+    </item>
     <item>
       <title>Waitrose says its Christmas pudding sales are up by a third on last year</title>
       <link>https://bullernews.com/s/christma-pudding-sale-third-last-driven-smaller-352.html</link>
