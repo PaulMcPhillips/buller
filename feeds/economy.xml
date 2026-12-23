@@ -6,7 +6,7 @@
     <atom:link href="https://bullernews.com/feeds/economy.xml" rel="self" type="application/rss+xml"/>
     <description>Economy stories from Buller. One story, many sources: what most sources agree on, where they differ, and a link to every original.</description>
     <language>en-gb</language>
-    <lastBuildDate>Tue, 22 Dec 2026 21:43:28 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:43:53 +0000</lastBuildDate>
     <ttl>60</ttl>
     <image>
       <url>https://bullernews.com/img/logo-144.png</url>
@@ -15,6 +15,18 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>SpiceJet staff protest in Gurugram over unpaid salaries</title>
+      <link>https://bullernews.com/s/watch-spicejet-employee-protest-outside-gurugram-headquarter-442.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/watch-spicejet-employee-protest-outside-gurugram-headquarter-442.html</guid>
+      <category domain="https://bullernews.com/feeds/economy.xml">Economy</category>
+      <pubDate>Wed, 23 Dec 2026 00:43:10 +0000</pubDate>
+      <description>Employees of the airline SpiceJet held a protest outside its office in Gurugram. They protested because their salaries are late or not paid. The Hindu says the staff have had no salary since June, and that emails to the management got no answer. The Hindu also reports concerns about provident fund dues and the final payments of former staff. One employee asked for an audit of the company&#x27;s accounts.</description>
+      <content:encoded>&lt;h3&gt;What the sources say&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Employees of the airline SpiceJet held a protest outside its office in Gurugram.&lt;/li&gt;&lt;li&gt;They protested because their salaries are late or not paid.&lt;/li&gt;&lt;li&gt;The Hindu says the staff have had no salary since June, and that emails to the management got no answer.&lt;/li&gt;&lt;li&gt;The Hindu also reports concerns about provident fund dues and the final payments of former staff.&lt;/li&gt;&lt;li&gt;One employee asked for an audit of the company&amp;#x27;s accounts.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claims, and who reports them&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;SpiceJet employees protested outside the airline&amp;#x27;s office in Gurugram. &lt;em&gt;(2 of 2 sources: Times of India, The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;The protest was about late or unpaid salaries. &lt;em&gt;(2 of 2 sources: Times of India, The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;The employees say they have had no salary since June, for about six months. &lt;em&gt;(1 of 2 sources: The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;The employees say that their emails to the management got no answer. &lt;em&gt;(1 of 2 sources: The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Provident fund dues have been pending for more than a year, and former employees have not received their final settlements. &lt;em&gt;(1 of 2 sources: The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Some former employees have waited for their dues since 2022, a flight operations employee said. &lt;em&gt;(1 of 2 sources: The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;One employee said he borrowed money and took high-interest loans to pay his household costs. &lt;em&gt;(1 of 2 sources: The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;An employee asked for a full audit of the company&amp;#x27;s accounts and said taxpayers&amp;#x27; money should not save the company. &lt;em&gt;(1 of 2 sources: The Hindu)&lt;/em&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Sources&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://timesofindia.indiatimes.com/business/india-business/watch-spicejet-employees-protest-outside-gurugram-headquarters-over-salary-delays-pending-pf-dues/articleshow/136916602.cms&quot;&gt;Times of India&lt;/a&gt;: Watch: SpiceJet employees protest outside Gurugram headquarters over salary delays&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.thehindu.com/news/cities/Delhi/spicejet-employees-stage-protest-in-gurugram-over-non-payment-of-salaries-for-six-months/article71840574.ece&quot;&gt;The Hindu&lt;/a&gt;: SpiceJet employees stage protest in Gurugram over non-payment of salaries for six months&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href=&quot;https://bullernews.com/#/story/watch-spicejet-employee-protest-outside-gurugram-headquarter-442&quot;&gt;See the full comparison on Buller&lt;/a&gt;: every claim, who reports it, and the language each outlet uses.&lt;/p&gt;&lt;p&gt;&lt;em&gt;Written by Claude, made by Anthropic, from the sources above. We count sources. We do not rate outlets.&lt;/em&gt;&lt;/p&gt;</content:encoded>
+      <media:content url="https://bullernews.com/img/share.png" type="image/png" medium="image" width="1200" height="630"/>
+      <media:thumbnail url="https://bullernews.com/img/share.png" width="1200" height="630"/>
+      <enclosure url="https://bullernews.com/img/share.png" length="36047" type="image/png"/>
+    </item>
     <item>
       <title>Sitharaman introduces three GST amendment bills in India&#x27;s Lok Sabha</title>
       <link>https://bullernews.com/s/gst-corporate-laws-bill-lok-sabha-take-422.html</link>
