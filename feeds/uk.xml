@@ -6,7 +6,7 @@
     <atom:link href="https://bullernews.com/feeds/uk.xml" rel="self" type="application/rss+xml"/>
     <description>UK stories from Buller. One story, many sources: what most sources agree on, where they differ, and a link to every original.</description>
     <language>en-gb</language>
-    <lastBuildDate>Fri, 25 Dec 2026 06:43:49 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:44:18 +0000</lastBuildDate>
     <ttl>60</ttl>
     <image>
       <url>https://bullernews.com/img/logo-144.png</url>
@@ -15,6 +15,18 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>Security alert at north Belfast retail park ends</title>
+      <link>https://bullernews.com/s/security-alert-ends-nothing-untoward-located-617.html</link>
+      <guid isPermaLink="true">https://bullernews.com/s/security-alert-ends-nothing-untoward-located-617.html</guid>
+      <category domain="https://bullernews.com/feeds/uk.xml">UK</category>
+      <pubDate>Fri, 25 Dec 2026 09:43:45 +0000</pubDate>
+      <description>Police dealt with a security alert at Hillview Retail Park in north Belfast on Monday evening. BBC News reports that police said nothing untoward was found, and that the alert has ended. Police closed the Crumlin Road both ways, and two bomb disposal teams went to the scene. A local DUP assembly member said someone saw a suspicious object near a Starbucks. The Belfast Telegraph headline says a controlled explosion took place during the alert. The BBC report does not mention one.</description>
+      <content:encoded>&lt;h3&gt;What the sources say&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Police dealt with a security alert at Hillview Retail Park in north Belfast on Monday evening.&lt;/li&gt;&lt;li&gt;BBC News reports that police said nothing untoward was found, and that the alert has ended.&lt;/li&gt;&lt;li&gt;Police closed the Crumlin Road both ways, and two bomb disposal teams went to the scene.&lt;/li&gt;&lt;li&gt;A local DUP assembly member said someone saw a suspicious object near a Starbucks.&lt;/li&gt;&lt;li&gt;The Belfast Telegraph headline says a controlled explosion took place during the alert. The BBC report does not mention one.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Claims, and who reports them&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;There was a security alert at a retail park in north Belfast. &lt;em&gt;(2 of 3 sources: BBC News, Belfast Telegraph)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Police said nothing untoward was found, and the alert ended. &lt;em&gt;(1 of 3 sources: BBC News)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;A controlled explosion took place during the alert. &lt;em&gt;(1 of 3 sources: Belfast Telegraph)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;At about 19:25 GMT on Monday, someone told the PSNI about a suspicious object near the retail park. &lt;em&gt;(1 of 3 sources: BBC News)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Police closed the Crumlin Road both ways, and two bomb disposal teams went to Hillview Retail Park. &lt;em&gt;(1 of 3 sources: BBC News)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Police set up several cordons, and Ammunition Technical Officers made checks. &lt;em&gt;(1 of 3 sources: BBC News)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;Police said traffic now moves freely, and thanked local people for their patience. &lt;em&gt;(1 of 3 sources: BBC News)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;DUP assembly member Brian Kingston said the object was near a Starbucks, and that the retail park was closed. &lt;em&gt;(1 of 3 sources: BBC News)&lt;/em&gt;&lt;/li&gt;&lt;li&gt;JD Gyms Belfast, at the retail park, said it closed because of &amp;quot;unforeseen circumstances&amp;quot;. &lt;em&gt;(1 of 3 sources: BBC News)&lt;/em&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Sources&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://www.bbc.co.uk/news/articles/ckpqqjqexvl4o?at_medium=RSS&amp;amp;at_campaign=rss&quot;&gt;BBC News&lt;/a&gt;: Security alert ends after &amp;#x27;nothing untoward&amp;#x27; located&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.belfasttelegraph.co.uk/news/controlled-explosion-carried-out-during-security-alert-at-north-belfast-retail-park/a/166605938.html&quot;&gt;Belfast Telegraph&lt;/a&gt;: Controlled explosion carried out during security alert at north Belfast retail park&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://timesofindia.indiatimes.com/business/india-business/security-alerts-for-apple-devices-google-chrome-users/articleshow/136967355.cms&quot;&gt;Times of India&lt;/a&gt;: Security alerts for Apple devices, Google Chrome users&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href=&quot;https://bullernews.com/#/story/security-alert-ends-nothing-untoward-located-617&quot;&gt;See the full comparison on Buller&lt;/a&gt;: every claim, who reports it, and the language each outlet uses.&lt;/p&gt;&lt;p&gt;&lt;em&gt;Written by Claude, made by Anthropic, from the sources above. We count sources. We do not rate outlets.&lt;/em&gt;&lt;/p&gt;</content:encoded>
+      <media:content url="https://bullernews.com/img/share.png" type="image/png" medium="image" width="1200" height="630"/>
+      <media:thumbnail url="https://bullernews.com/img/share.png" width="1200" height="630"/>
+      <enclosure url="https://bullernews.com/img/share.png" length="36047" type="image/png"/>
+    </item>
     <item>
       <title>Stormont budget: finance minister reports deal with London, others say talks continue</title>
       <link>https://bullernews.com/s/budget-talk-reach-successful-outcome-finance-minister-580.html</link>
