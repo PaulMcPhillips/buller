@@ -291,6 +291,8 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .uf-day { padding: 4px 18px; }
 .uf-item { display: grid; grid-template-columns: 48px 28px 1fr; gap: 10px; align-items: start; padding: 11px 0; border-top: 1px solid var(--line-2); }
 .uf-item:first-child { border-top: 0; }
+.ar-item { padding: 11px 0; border-top: 1px solid var(--line-2); }
+.uf-day .ar-item:first-child { border-top: 0; }
 .uf-time { font-size: .8rem; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
 .uf-title { color: var(--ink); text-decoration: none; font: 600 1rem/1.4 var(--serif); }
 .uf-title:hover { color: var(--accent); text-decoration: underline; }

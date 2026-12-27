@@ -1,5 +1,6 @@
 // Buller front end (repo: bullernews). Plain JavaScript, no build step, so any static host can serve it.
 // Data comes from the aggregator: data/index.json (list), data/stories/<id>.json (one story),
+// data/archive.json (the older stories that index.json leaves out, made by deploy/build-extras.py),
 // data/lexicon.json (the word lists for the language check).
 
 (function () {
@@ -118,8 +119,7 @@
     const all = INDEX.stories;
     const list = filter === "all" ? all : all.filter(s => s.category === filter);
     const tabs = [["all", "All stories"], ...Object.entries(CATS)].map(([k, v]) =>
-      `<button class="tab" data-cat="${k}" aria-pressed="${filter === k}">${k !== "all" ? `<span class="dot ${k}"></span>` : ""}${v}
-        <span class="muted">${k === "all" ? all.length : all.filter(s => s.category === k).length}</span></button>`).join("");
+      `<button class="tab" data-cat="${k}" aria-pressed="${filter === k}">${k !== "all" ? `<span class="dot ${k}"></span>` : ""}${v}</button>`).join("");
 
     let body;
     if (!list.length) {
@@ -132,9 +132,13 @@
     const rss = filter === "all" ? `<a class="rss-link" href="feed.xml">RSS feed of all stories</a>`
       : `<a class="rss-link" href="feeds/${esc(filter)}.xml">RSS feed of ${esc(CATS[filter])} stories</a>`;
     app.innerHTML = `<h1 class="sr-only">Latest stories</h1><div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div><div class="section-row"><div class="section-h">Latest</div>${rss}</div>${body}
+      <a class="card uf-teaser" id="to-archive" href="#/archive"><strong>Archive</strong>
+        <span>This page shows the newest stories. Find the older ${filter === "all" ? "" : esc(CATS[filter]) + " "}stories in the archive →</span></a>
       <a class="card uf-teaser" href="#/unfiltered"><strong>Unfiltered</strong>
         <span>Every other headline from the last day and a half, not yet analysed by Buller. Read with care →</span></a>`;
     app.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { filter = b.dataset.cat; renderList(); }));
+    // The archive opens on the section that the reader chose here.
+    document.getElementById("to-archive").addEventListener("click", () => { arFilter = filter; arQuery = ""; });
   }
 
   // ---------- one story ----------
@@ -338,6 +342,50 @@
     }));
   }
 
+  // ---------- archive page ----------
+  // Every live story that is no longer in the home page list, newest first, grouped by day.
+
+  let ARC = null, arFilter = "all", arQuery = "";
+
+  function renderArchiveList() {
+    const q = arQuery.trim().toLowerCase();
+    const items = ARC.stories.filter(s => (arFilter === "all" || s.category === arFilter) &&
+      (!q || (s.title + " " + (s.lede || "")).toLowerCase().includes(q)));
+    const box = document.getElementById("ar-list");
+    if (!items.length) {
+      box.innerHTML = `<div class="card empty">${q ? "No older stories match." : "No older stories in this section yet."} The newest stories are on the <a href="#/">Stories</a> page.</div>`;
+      return;
+    }
+    let html = "", day = "";
+    for (const s of items) {
+      const d = new Date(s.updatedAt).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      if (d !== day) { html += `${day ? "</div>" : ""}<h2 class="section-h">${esc(d)}</h2><div class="card uf-day">`; day = d; }
+      html += `<div class="ar-item">
+        <a class="uf-title" href="#/story/${encodeURIComponent(s.id)}">${esc(s.title)}</a>
+        <div class="uf-meta"><span class="chip-cat ${esc(s.category)}">${esc(CATS[s.category] || "Story")}</span> ${esc(s.sourcesCounted)} sources${s.draft ? ' <span class="pill warn">Draft</span>' : ""}</div></div>`;
+    }
+    box.innerHTML = html + "</div>";
+  }
+
+  async function renderArchive() {
+    document.title = "Archive — Buller";
+    if (!ARC) ARC = await getJSON("data/archive.json");
+    const tabs = [["all", "All stories"], ...Object.entries(CATS)].map(([k, v]) =>
+      `<button class="tab" data-cat="${k}" aria-pressed="${arFilter === k}">${k !== "all" ? `<span class="dot ${k}"></span>` : ""}${v}</button>`).join("");
+    app.innerHTML = `
+      <div class="prose"><h1>Archive</h1>
+        <p>Older Buller stories, newest first. Each day shows the stories that we last updated on that day. The newest stories are on the <a href="#/">Stories</a> page.</p></div>
+      <div class="uf-tools">
+        <div class="tabs" role="toolbar" aria-label="Sections">${tabs}</div>
+        <input class="uf-search" type="search" placeholder="Search older stories" aria-label="Search older stories" value="${esc(arQuery)}">
+      </div>
+      <div id="ar-list"></div>`;
+    app.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { arFilter = b.dataset.cat; renderArchive(); }));
+    const input = app.querySelector(".uf-search");
+    input.addEventListener("input", () => { arQuery = input.value; renderArchiveList(); });
+    renderArchiveList();
+  }
+
   // ---------- unfiltered page ----------
   // Every recent headline that Buller has not analysed, with a link to the original.
   // Articles used as sources in a written story are left out by the pipeline; they are on the Stories page.
@@ -376,11 +424,9 @@
   async function renderUnfiltered() {
     document.title = "Unfiltered — Buller";
     if (!UNF) UNF = await getJSON("data/unfiltered.json");
-    const counts = k => k === "all" ? UNF.items.length : UNF.items.filter(i => i.category === k).length;
     // Show only the sections that have headlines now.
-    const tabs = [["all", "All headlines"], ...Object.entries(CATS).filter(([k]) => counts(k) > 0)].map(([k, v]) =>
-      `<button class="tab" data-cat="${k}" aria-pressed="${ufFilter === k}">${k !== "all" ? `<span class="dot ${k}"></span>` : ""}${v}
-        <span class="muted">${counts(k)}</span></button>`).join("");
+    const tabs = [["all", "All headlines"], ...Object.entries(CATS).filter(([k]) => UNF.items.some(i => i.category === k))].map(([k, v]) =>
+      `<button class="tab" data-cat="${k}" aria-pressed="${ufFilter === k}">${k !== "all" ? `<span class="dot ${k}"></span>` : ""}${v}</button>`).join("");
     app.innerHTML = `
       <h1 class="sr-only">Unfiltered headlines</h1>
       <div class="uf-warning card" role="note">
@@ -547,7 +593,7 @@
 
   async function route() {
     const parts = location.hash.replace(/^#\/?/, "").split("/");
-    const navKey = ["method", "unfiltered", "conjectures"].includes(parts[0]) ? parts[0] : "home";
+    const navKey = ["method", "unfiltered", "conjectures", "archive"].includes(parts[0]) ? parts[0] : "home";
     document.querySelectorAll("[data-nav]").forEach(a => {
       a.classList.toggle("on", a.dataset.nav === navKey);
       if (a.dataset.nav === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -555,6 +601,7 @@
     try {
       if (parts[0] === "method") { await renderMethod(); }
       else if (parts[0] === "conjectures") { await renderConjectures(); }
+      else if (parts[0] === "archive") { await renderArchive(); }
       else if (parts[0] === "unfiltered") { await renderUnfiltered(); }
       else if (parts[0] === "story" && parts[1]) {
         app.innerHTML = `<div class="empty">Loading…</div>`;
