@@ -285,3 +285,5 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 /* The note on every page: the records are public and can be wrong. */
 .warnbar { margin: 0; padding: 6px 20px; background: var(--warn-bg); border-bottom: 1px solid var(--line); font-size: .86rem; line-height: 1.4; text-align: center; } .warnbar b { color: var(--warn-text); } .warnbar a { white-space: nowrap; }
 @media (max-width: 700px) { .warnbar { padding: 5px 12px; font-size: .78rem; text-align: left; } }
+/* Later news at the top of a war page. */
+.latest { margin-top: 18px; border-top: 4px solid var(--warn-text); max-width: 860px; } .latest h2 { margin: 0 0 8px; } .latest h2 small { display: inline-block; margin-left: 12px; font: 600 .85rem var(--sans); color: var(--muted); } .latest .steps { margin-top: 10px; }
