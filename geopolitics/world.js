@@ -32,7 +32,7 @@
   var width = function (t) { return pen.measureText(t).width; };
 
   fetch(box.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-    D = d;
+    D = d; LAST = d.y;
     var o = '';
     D.c.forEach(function (c, i) { find[fold(c[1])] = ['c', i]; o += '<option value="' + esc(c[1]) + '">'; });
     D.w.forEach(function (w, i) { var k = w[1] + ' (' + w[2] + ')'; if (!find[fold(k)]) { find[fold(k)] = ['w', i]; o += '<option value="' + esc(k) + '">'; } });
@@ -189,7 +189,7 @@
 
   // ---- moving about
   function toYear(y) { box.scrollLeft = Math.max(0, xOf(y) - (box.clientWidth - SIDE) / 3); }      // newer years stay in view at the left
-  document.querySelectorAll('.yj button').forEach(function (b) { b.addEventListener('click', function () { var y = +b.dataset.y; if (y === LAST) box.scrollLeft = 0; else toYear(y); }); });
+  document.querySelectorAll('.yj button').forEach(function (b) { b.addEventListener('click', function () { var y = +b.dataset.y; if (y >= LAST) box.scrollLeft = 0; else toYear(y); }); });
   function hash() { history.replaceState(null, '', state.c !== null ? '#' + D.c[state.c][0] : location.pathname + location.search); }
   function fromHash() { var p = location.hash.slice(1).split(','), h = p[0]; goTo = p[1] ? +p[1] : null; state.c = null; D.c.forEach(function (c, i) { if (c[0] === h) state.c = i; }); }
   addEventListener('hashchange', function () { if (D) { fromHash(); draw(); if (goTo !== null) toYear(goTo); } });

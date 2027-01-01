@@ -4,7 +4,7 @@
   'use strict';
   var tl = document.getElementById('tl'), bg = document.getElementById('land'), cb = document.getElementById('scene-on'); if (!tl || !bg || !cb) return;
   var base = tl.dataset.scene, wrap = bg.parentNode, B = bg.getContext('2d');
-  var LAND = [[2000, 2027, 5750, 2000], [1900, 2000, 0, 1900], [1800, 1900, 0, 1800], [-9e4, 1800, 0, 'early']], HOR = 682, STRIP = 8192;     // newest first: from, to, the first column that shows, the picture. HOR: the row of the horizon in the strips
+  var LAND = [[2000, 9999, 5750, 2000], [1900, 2000, 0, 1900], [1800, 1900, 0, 1800], [-9e4, 1800, 0, 'early']], HOR = 682, STRIP = 8192;     // newest first: from, to, the first column that shows, the picture. HOR: the row of the horizon in the strips
   var X = null, side = 0, W = 0, H = 0, K = 1, hor = 0, img = {}, dark = false;
   var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   var on = store('buller-scene') !== 'off';
